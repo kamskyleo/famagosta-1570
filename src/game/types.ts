@@ -1,6 +1,6 @@
 // ── Famagosta 1570 — tipi del motore punta & clicca ──────────────────────────
 
-export type Phase = 'title' | 'play' | 'paused' | 'over' | 'actend'
+export type Phase = 'title' | 'play' | 'paused' | 'over' | 'actend' | 'finale'
 
 export type CursorKind = 'eye' | 'hand' | 'talk' | 'door'
 
@@ -28,6 +28,7 @@ export type Effect =
   | { type: 'dialogue'; id: string }
   | { type: 'gameover'; title: string; text: string }
   | { type: 'actend' }
+  | { type: 'finale' }
 
 export interface Choice {
   text: string

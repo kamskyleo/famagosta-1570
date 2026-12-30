@@ -88,4 +88,5 @@ export const CHARACTERS: Record<string, CharacterDef> = {
   kyriakos: { id: 'kyriakos', name: 'Kyriakos, pescatore', portrait: '/portraits/kyriakos.jpg' },
   calepio: { id: 'calepio', name: "Fra' Angelo Calepio", portrait: '/portraits/calepio.jpg' },
   bragadin: { id: 'bragadin', name: 'Marcantonio Bragadin', portrait: '/portraits/bragadin.jpg' },
+  eleni_moderna: { id: 'eleni_moderna', name: 'Eleni', portrait: '/portraits/eleni_moderna.jpg' },
 }

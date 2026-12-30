@@ -172,6 +172,10 @@ function applyEffects(fx: Effect[] | undefined) {
         set({ phase: 'actend', dlg: null, narrQueue: [], pendingScene: null })
         save()
         break
+      case 'finale':
+        set({ phase: 'finale', dlg: null, narrQueue: [], pendingScene: null })
+        save()
+        break
     }
   }
 }
@@ -236,8 +240,9 @@ export const game = {
       emit()
       audio.ensure()
       audio.setAmbient(SCENES[state.scene]?.ambient ?? 'none')
-      // chi ha finito l'Atto I prosegue direttamente con l'Atto II
-      if (state.flags['finale_done'] && !state.flags['act2']) game.startAct2()
+      // chi ha finito un atto prosegue direttamente con il successivo
+      if (state.flags['finale2_done'] && !state.flags['act3']) game.startAct3()
+      else if (state.flags['finale_done'] && !state.flags['act2']) game.startAct2()
     } catch {
       game.newGame()
     }
@@ -409,6 +414,22 @@ export const game = {
       {
         type: 'narration',
         text: '2 giugno 1570. Il mattino dopo. Ho dormito tra i sacchi del magazzino, e ho sognato il mare pieno di vele. Ma quando Querini mi chiama sotto il portico, ha una lettera in mano e un lavoro per me: la città, finalmente, è aperta.',
+      },
+    ])
+    save()
+  },
+
+  /** passa dall'Atto II all'Atto III */
+  startAct3() {
+    if (!state.flags['finale2_done'] || state.flags['act3']) return
+    set({ phase: 'play' })
+    applyEffects([
+      { type: 'flag', key: 'act3' },
+      { type: 'scene', id: 'courtyard' },
+      { type: 'checkpoint' },
+      {
+        type: 'narration',
+        text: '15 settembre 1570. Due mesi e mezzo dopo quella notte sulle mura. Un messaggero è arrivato all\'alba, col cavallo spossato e la faccia grigia: Nicosia è caduta sei giorni fa. La città è stata data alle fiamme, la guarnigione massacrata. E adesso, a est, resta soltanto Famagosta.',
       },
     ])
     save()

@@ -33,6 +33,7 @@ export default function GameRoot() {
       {s.phase === 'paused' && <PauseOverlay />}
       {s.phase === 'over' && <GameOverOverlay />}
       {s.phase === 'actend' && <ActEndOverlay />}
+      {s.phase === 'finale' && <FinaleOverlay />}
     </div>
   )
 }
@@ -355,8 +356,36 @@ function ActEndOverlay() {
             <button className="btn primary" onClick={() => game.startAct2()}>Continua — Atto II</button>
           </>
         )}
-        {isAct2 && <p className="next-act">Atto III — <strong>L&apos;assedio</strong> · in arrivo</p>}
+        {isAct2 && (
+          <>
+            <p className="next-act">Atto III — <strong>L&apos;assedio</strong> · pronto</p>
+            <button className="btn primary" onClick={() => game.startAct3()}>Continua — Atto III</button>
+          </>
+        )}
         <button className="btn" onClick={() => game.closeActEnd()}>Torna al titolo</button>
+      </div>
+    </div>
+  )
+}
+
+function FinaleOverlay() {
+  const s = useGame()
+  return (
+    <div className="overlay gold">
+      <div className="overlay-card">
+        <div className="title-kicker">Fine</div>
+        <h2>Famagosta 1570</h2>
+        <p>
+          Il mare restituisce tutto, prima o poi. I corpi, i relitti, la verità.
+          E ogni tanto — una volta ogni quattrocentocinquantasei anni — restituisce anche le persone.
+        </p>
+        <div className="stats">
+          <div><strong>{s.words.length}</strong><span>parole imparate</span></div>
+          <div><strong>{s.mems.length}</strong><span>ricordi e prove</span></div>
+          <div><strong>{s.susp}%</strong><span>sospetto finale</span></div>
+        </div>
+        <p className="next-act">Grazie per aver giocato. ΤΩΙ ΧΡΟΝΩΙ ΠΑΝΤΑ ΝΙΚΑ — al tempo, ogni cosa si rivela.</p>
+        <button className="btn primary" onClick={() => game.closeActEnd()}>Torna al titolo</button>
       </div>
     </div>
   )

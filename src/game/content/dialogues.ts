@@ -485,17 +485,17 @@ export const DIALOGUES: Record<string, DialogueTree> = {
       },
       c_interv: {
         text: '(la guardia fissa il leone di legno, poi te, poi di nuovo il leone) "...El segn del castelan. Come lo gà un foresto, stò segn... (sputa per terra) Va ben. Ma doman, el banco paga dopio." (se ne vanno)',
-        effects: [{ type: 'flag', key: 'mercato_fatto' }, { type: 'sound', id: 'take' }],
+        effects: [{ type: 'flag', key: 'mercato_fatto' }, { type: 'flag', key: 'confisca_fatta' }, { type: 'sound', id: 'take' }],
         next: 'c_grazie',
       },
       c_greco: {
         text: '(le sorrido, poi mostro il contrassegno alle guardie) "Amici del castellano. Il banco resta." (le guardie borbottano, ma il leone di legno comanda più di loro) "Andemo, andemo..."',
-        effects: [{ type: 'flag', key: 'mercato_fatto' }, { type: 'word', id: 'kalimera' }, { type: 'sound', id: 'take' }],
+        effects: [{ type: 'flag', key: 'mercato_fatto' }, { type: 'flag', key: 'confisca_fatta' }, { type: 'word', id: 'kalimera' }, { type: 'sound', id: 'take' }],
         next: 'c_grazie_greco',
       },
       c_zitto: {
         text: '(le guardie portano via il banco e il pesce. La ragazza resta ferma, i pugni chiusi, gli occhi lucidi e duri. Quando incrocia il tuo sguardo, non dice niente. Non deve dirlo.)',
-        effects: [{ type: 'flag', key: 'mercato_zitto' }, { type: 'suspicion', delta: 0 }],
+        effects: [{ type: 'flag', key: 'mercato_zitto' }, { type: 'flag', key: 'confisca_fatta' }, { type: 'suspicion', delta: 0 }],
         end: true,
       },
       c_grazie: {
@@ -1012,6 +1012,404 @@ export const DIALOGUES: Record<string, DialogueTree> = {
       qf2_loop: {
         speaker: 'querini',
         text: 'Nicosia se prepara, Famagosta se prepara. Ti: và a dormir, che la storia la se scrive anca de note.',
+        end: true,
+      },
+    },
+  },
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // ATTO III — L'assedio (1570-1571)
+  // ═══════════════════════════════════════════════════════════════════════
+
+  // ── Querini: la caduta di Nicosia e l'organizzazione della difesa ────────
+  querini_act3: {
+    id: 'querini_act3',
+    entries: [
+      { node: 'qa3_loop', cond: { flag: 'finale3_ready' } },
+      { node: 'qa3_dopo', cond: { flag: 'barca_pronta' } },
+      { node: 'qa3_0' },
+    ],
+    nodes: {
+      qa3_0: {
+        speaker: 'querini',
+        text: 'Nicosia xe cascada, foresto. Nove zorni de assedio, e po el macelo: i turchi no i gà fato presonieri. (posa la spada sul tavolo, piano) Desso toca a nu. Le mura le xe forte e la guarnigion la xe ostinada, ma la fame la xe peggio dei canon: varderemo. Va\' in sità, che ghe xe da far dapertuto. E torna da mi, dopo: ghe averò da parlar longo con ti.',
+        effects: [{ type: 'flag', key: 'act3_intro' }],
+        end: true,
+      },
+      qa3_dopo: {
+        speaker: 'querini',
+        text: 'El pesce de la to Eleni, el pane de fra\' Calepio e la barca de Kyriakos pronta a le evenienze: ben. Ben cusì. (abbassa la voce) Ma ghe xe na cosa che no te posso tegner più sconta: la polvere xe quasi finia, el consejo xe stanco. Se le cose le va come le pol nar... ghe sarà da parlar de resa. Monta su le mura: el capitano Bragadin el vol veder ti. In persona.',
+        effects: [{ type: 'flag', key: 'finale3_ready' }, { type: 'sound', id: 'sting' }],
+        end: true,
+      },
+      qa3_loop: {
+        speaker: 'querini',
+        text: 'Le mura, foresto. El capitano te speta lassù. (ti guarda a lungo) E che Dio ne la mandi bona. A tuti quanti.',
+        end: true,
+      },
+    },
+  },
+
+  // ── Eleni al mercato dell'assedio ────────────────────────────────────────
+  eleni_siege: {
+    id: 'eleni_siege',
+    entries: [
+      { node: 'e3_dopo', cond: { flag: 'viveri_fatti' } },
+      { node: 'e3_0' },
+    ],
+    nodes: {
+      e3_0: {
+        speaker: 'eleni',
+        text: '(la coda per il pane serpeggia tra i banchi vuoti. Lei distribuisce il suo pesce ai bambini, uno a uno) [[Xenos]]. Guarda che mercato: le spezie sono finite, l\'oro non si mangia... il mio pesce, invece, sì. (ti porge una cesta) Aiutami a distribuirlo. O sei troppo importante, tu, uomo del castello?',
+        choices: [
+          { text: '(Prendo la cesta) "Al lavoro, signorina."', next: 'e3_aiuto' },
+          { text: '"Vieni via con me. Stanotte, prima che sia troppo tardi."', next: 'e3_fuga' },
+        ],
+      },
+      e3_aiuto: {
+        speaker: 'eleni',
+        text: '(per un\'ora passate ciotola a ciotola. Ogni tanto le vostre mani si sfiorano, e ogni volta lei finge che sia un incidente) ...Grazie. Col pesce secco e quello che resta del grano, si tira avanti ancora un mese. Forse due. (sorride, stanca) Sai che ti dico? Che la fame, con te vicino, fa meno paura.',
+        effects: [{ type: 'flag', key: 'viveri_fatti' }],
+        next: 'e3_promessa',
+      },
+      e3_fuga: {
+        speaker: 'eleni',
+        text: '(si ferma. Ti guarda come chi vorrebbe dire sì) E loro? (indica la coda: vecchi, bambini, il papas col suo saio rattoppato) Tu puoi sparire, Leonardo: io no. La mia gente resta, e io resto. Ma... (voce bassa) chiedimelo ancora. Quando tutto sarà finito, chiedimelo ancora.',
+        next: 'e3_aiuto2',
+      },
+      e3_aiuto2: {
+        speaker: 'eleni',
+        text: '(prende una cesta e te la mette in braccio, decisa) Adesso però lavora, sognatore. C\'è una città da sfamare.',
+        effects: [{ type: 'flag', key: 'viveri_fatti' }],
+        next: 'e3_promessa',
+      },
+      e3_promessa: {
+        speaker: 'eleni',
+        text: '(mentre vai via, ti trattiene per la manica) Quando finirà — perché finirà, in un modo o nell\'altro — voglio vedere il tuo "molto lontano", Leonardo. Voglio vederlo coi miei occhi. Promettimelo.',
+        effects: [
+          {
+            type: 'narration',
+            text: 'Glielo prometto. La bugia più dolce che abbia mai detto: il mio "molto lontano" non si raggiunge in barca.',
+          },
+        ],
+        end: true,
+      },
+      e3_dopo: {
+        speaker: 'eleni',
+        text: '(è di nuovo al lavoro, la maniche rimboccate. Ti fa un cenno da lontano: dopo. Più tardi ci saremo noi. Prima c\'è la città.)',
+        end: true,
+      },
+    },
+  },
+
+  // ── Fra' Calepio: il pane di giorno, la cronaca di notte ─────────────────
+  calepio_siege: {
+    id: 'calepio_siege',
+    entries: [
+      { node: 'cs_dopo', cond: { flag: 'cronaca_promessa' } },
+      { node: 'cs_0' },
+    ],
+    nodes: {
+      cs_0: {
+        speaker: 'calepio',
+        text: '(seduto su una cassa, il quaderno sempre sulle ginocchia) Figliolo! Anche in tempo d\'assedio un frate trova da fare: pane di giorno, cronaca di notte. (ti mostra le pagine fitte) Scrivo tutto: i morti, i prezzi, i discorsi. Perfino te. "El foresto che saveva", ti chiamo qui. Ti piace?',
+        choices: [
+          { text: '"Se un giorno qualcuno leggerà quelle carte... saprà che ci sono stato."', next: 'cs_scrivi' },
+          { text: '"Padre, se la città cade... le vostre carte andranno perdute."', next: 'cs_carte' },
+        ],
+      },
+      cs_scrivi: {
+        speaker: 'calepio',
+        text: '(annuisce, grave) Ci sei, figliolo. Ci sei da mesi. E se il peggio verrà, queste carte parleranno per noi: i cronisti non muoiono mai davvero, vengono solo... rimandati. (ti stringe la mano) Vai. E ricorda: ΤΩΙ ΧΡΟΝΩΙ ΠΑΝΤΑ ΝΙΚΑ.',
+        effects: [{ type: 'flag', key: 'cronaca_promessa' }],
+        end: true,
+      },
+      cs_carte: {
+        speaker: 'calepio',
+        text: '(sorride, triste) Le carte, figliolo, hanno le gambe più lunghe dei soldati. Le mie dormiranno in una cassa di cedro, murata nella cappella piccola. Il tempo è un buon bibliotecario: ritrova sempre i suoi libri. (ti stringe la mano) Vai. ΤΩΙ ΧΡΟΝΩΙ ΠΑΝΤΑ ΝΙΚΑ.',
+        effects: [{ type: 'flag', key: 'cronaca_promessa' }],
+        end: true,
+      },
+      cs_dopo: {
+        speaker: 'calepio',
+        text: '(scrive, scrive, scrive. Ogni tanto alza lo sguardo verso le mura che fumano in lontananza, poi torna alla pagina. Un uomo che fa la sua guerra con la penna.)',
+        end: true,
+      },
+    },
+  },
+
+  // ── Kyriakos: la barca pronta per ogni evenienza ─────────────────────────
+  kyriakos_siege: {
+    id: 'kyriakos_siege',
+    entries: [
+      { node: 'ks_dopo', cond: { flag: 'barca_pronta' } },
+      { node: 'ks_0' },
+    ],
+    nodes: {
+      ks_0: {
+        speaker: 'kyriakos',
+        text: '(martella la tolda della sua barca, gesti secchi) Le catene sono calate, la galera marcisce all\'ancora, e a gennaio il soccorso di sier Marcantonio Querini — il fratello del castellano, sì — è entrato di notte come un ladro. Quattro navi. Gioia per una settimana. (sputa in mare) Adesso riparo la mia. Per ogni evenienza.',
+        choices: [
+          { text: '"Quando verrà il momento, metti Eleni su questa barca. E chiunque potrai."', next: 'ks_eleni' },
+          { text: '"C\'è posto anche per me, su questa barca?"', next: 'ks_posto' },
+        ],
+      },
+      ks_eleni: {
+        speaker: 'kyriakos',
+        text: '(si ferma. Martella altri tre colpi, poi parla senza guardarti) Lo so cosa c\'è tra voi. Ho occhi vecchi, non spenti. (pausa lunga) La notte che verrà — e verrà, veneto, la sento nelle ossa — io sarò qui, con la barca pronta. Eleni, sua madre, e chi si salva si salva. E tu?',
+        choices: [
+          { text: '"Io ho un\'altra strada. Ma loro devono trovarti qui. Giuralo."', next: 'ks_giura' },
+        ],
+      },
+      ks_posto: {
+        speaker: 'kyriakos',
+        text: '(ti squadra, poi torna al martello) Posto ce n\'è sempre, per chi rema. Ma dimmi una cosa, [[xenos]]: com\'è che un uomo che sapeva TUTTO un anno prima... non sa se sarà su questa barca? (silenzio) Eh. Si vede dalla tua faccia che non lo sai. La notte che verrà, io sono qui.',
+        next: 'ks_giura',
+      },
+      ks_giura: {
+        speaker: 'kyriakos',
+        text: '(annuisce una volta sola. Poi torna al martello, e ogni colpo suona come un giuramento.)',
+        effects: [
+          { type: 'flag', key: 'barca_pronta' },
+          {
+            type: 'narration',
+            text: 'La barca sarà pronta: una via di fuga sul mare, la notte del disastro. Speriamo di non doverla usare.',
+          },
+        ],
+        end: true,
+      },
+      ks_dopo: {
+        speaker: 'kyriakos',
+        text: '(la barca è pronta: fasciame nuovo, remi nascosti sotto la tolda, niente vela — le vele si vedono da lontano. Kyriakos finge di pescare, come tutti i giorni. Come se niente fosse.)',
+        end: true,
+      },
+    },
+  },
+
+  // ── Bragadin: la decisione della resa ────────────────────────────────────
+  bragadin_siege: {
+    id: 'bragadin_siege',
+    entries: [
+      { node: 'bs_dopo', cond: { flag: 'resa_decisa' } },
+      { node: 'bs_0' },
+    ],
+    nodes: {
+      bs_0: {
+        speaker: 'bragadin',
+        text: '(i cannoni intorno a voi sono muti: la polvere è finita da giorni. Bragadin chiude il cannocchiale che non serve più) Messere. Avete avuto ragione su tutto: le Saline, Nicosia, la fame. (pausa) Il consiglio ha deciso: domanderemo le condizioni. Domani andrò all\'accampamento di Mustafa, per la cerimonia delle chiavi.',
+        choices: [
+          { text: '"Capitano, non andate. Lui vi farà a pezzi, voi e tutto il seguito. LO SO."', next: 'bs_avviso' },
+          { text: '"Che Dio vi accompagni, capitano."', next: 'bs_fine' },
+        ],
+      },
+      bs_avviso: {
+        speaker: 'bragadin',
+        text: '(ti fissa a lungo. Non ride. Non trema) "Lo sai." Ancora quella parola, foresto. (si toglie un guanto e si guarda la mano) Se un capitano rifiuta la cerimonia, la città viene presa a forza e non resta pietra su pietra né persona viva. Se la accetta... c\'è una speranza per loro. (indica la città sotto di voi) Per loro. Non per me.',
+        next: 'bs_fine',
+      },
+      bs_fine: {
+        speaker: 'bragadin',
+        text: '(si volta verso il mare) Andatevene da queste mura prima di domani, messere. Come potete, dove potete. Voi non appartenete a questa fine: appartenete... (sorriso stanco) a un altro racconto. "Benvegnuo a Famagosta", vi dissi un giorno. Ve lo ripeto adesso, che dovrei dirvi il contrario. Addio, foresto.',
+        effects: [
+          { type: 'flag', key: 'resa_decisa' },
+          { type: 'sound', id: 'sting' },
+          {
+            type: 'narration',
+            text: 'Domani è il 5 agosto 1571. Fra\' Calepio scriverà: "El Signor Capitano andò al campo e non tornò mai più." Ma io ci sono, adesso. E posso ancora scegliere dove essere quando succederà.',
+          },
+        ],
+        end: true,
+      },
+      bs_dopo: {
+        speaker: 'bragadin',
+        text: '(resta a guardare il campo nemico, dritto come una lancia. Qualunque cosa accada domani, lui la incontrerà così: in piedi.)',
+        end: true,
+      },
+    },
+  },
+
+  // ── L'alba del 5 agosto: la grande scelta ────────────────────────────────
+  scelta_finale: {
+    id: 'scelta_finale',
+    entries: [{ node: 'sf_0' }],
+    nodes: {
+      sf_0: {
+        text: 'L\'alba del 5 agosto 1571. Bragadin esce dalla porta di San Lazzaro con il suo seguito, e i tamburi turchi suonano dall\'accampamento. La città trattiene il fiato. Anch\'io. So da un anno cosa succederà in quella tenda. La domanda è un\'altra: dove sarò IO, quando succederà?',
+        choices: [
+          {
+            text: '(Seguo il seguito del capitano. Forse posso ancora cambiare qualcosa.)',
+            effects: [
+              { type: 'narration', text: 'Mi mescolo agli ultimi uomini del seguito, il cappuccio tirato sul viso. Se c\'è una possibilità su mille di strappare Bragadin al suo destino, io ci sarò. I tamburi turchi si fanno sempre più vicini.' },
+              { type: 'scene', id: 'surrender_camp' },
+            ],
+          },
+          {
+            text: '(Resto in città. Con Eleni, tra la mia gente.)',
+            effects: [
+              { type: 'narration', text: 'Corro giù dalle mura, verso il quartiere greco. Se devo vivere la fine di questo mondo, voglio viverla accanto a lei.' },
+              { type: 'scene', id: 'quarter_fire' },
+            ],
+          },
+          {
+            text: '(La barca di Kyriakos. Il mare, la notte, la libertà.)',
+            cond: { flag: 'barca_pronta' },
+            effects: [
+              { type: 'narration', text: 'Al molo, Kyriakos mi aspetta con la barca nera, senza vela: le vele si vedono da lontano. Eleni e sua madre sono già a bordo, nascoste sotto le reti. Remiamo nella notte lungo le mura, silenziosi come pesci.' },
+              { type: 'narration', text: 'Ma una feluca turca pattuglia la scogliera del castello. Ci vedono. "A riva!" urla Kyriakos, e la barca si incaglia sugli scogli sotto la cinta. Corro. Le frecce fischiano. Conosco queste pietre: c\'è una posterla, un corridoio... e in fondo al corridoio, quella porta bassa.' },
+              { type: 'scene', id: 'ruins_door' },
+            ],
+          },
+        ],
+      },
+    },
+  },
+
+  // ── La tenda di Mustafa: il finale negativo (o la fuga) ──────────────────
+  cerimonia: {
+    id: 'cerimonia',
+    entries: [{ node: 'ce_0' }],
+    nodes: {
+      ce_0: {
+        text: 'Il padiglione di Mustafa Pascià: tappeti spessi, giannizzeri immobili come statue. Bragadin consegna le chiavi della città con la schiena dritta. Poi qualcosa va storto: Mustafa alza la voce — prigionieri uccisi, grida, oltraggio, grida. Le guardie si chiudono sul seguito come una rete.',
+        next: 'ce_1',
+      },
+      ce_1: {
+        text: '(il generale Baglioni fa per estrarre la spada: due giannizzeri gli sono addosso. In un secondo capisco tutto: non cambierò niente. Non qui, non oggi. La storia ha già la gola spalancata.)',
+        choices: [
+          {
+            text: '(Scappo. ORA. Verso la città, prima che chiudano il cerchio.)',
+            effects: [
+              { type: 'narration', text: 'Mi volto e corro tra le tende, giù per la scarpata, verso le porte che si stanno aprendo per i soldati sbagliati. La città è perduta: ma io no. Non ancora.' },
+              { type: 'scene', id: 'quarter_fire' },
+            ],
+          },
+          { text: '(Resto accanto al capitano. Fino alla fine.)', next: 'ce_fine' },
+        ],
+      },
+      ce_fine: {
+        text: '(giannizzeri da ogni parte. Baglioni cade per primo, davanti a Mustafa. Una mano di ferro mi affonda nel colletto. L\'ultima cosa che vedo di questo mondo è Bragadin, dritto, che non li guarda nemmeno. Quello che accadde dopo, gli storici lo chiamano "il supplizio di Famagosta".)',
+        effects: [
+          {
+            type: 'gameover',
+            title: 'Il destino del capitano',
+            text: 'Hai seguito Bragadin nella tenda di Mustafa. Il 17 agosto 1571 il capitano fu scorticato vivo sulla piazza di Famagosta — e tu, foresto sconosciuto, sei sparito con il suo seguito nelle fosse dell\'esercito ottomano. La storia non si cambia restando in mezzo ad essa: si cambia portando qualcuno fuori dal suo cammino.',
+          },
+        ],
+        end: true,
+      },
+    },
+  },
+
+  // ── Il sacco della città ─────────────────────────────────────────────────
+  sacco: {
+    id: 'sacco',
+    entries: [
+      { node: 'sa_0_salvi', cond: { flag: 'villaggio_salvato' } },
+      { node: 'sa_0' },
+    ],
+    nodes: {
+      sa_0_salvi: {
+        text: 'Il sacco comincia all\'imbrunire: urla, fiamme, il fumo che entra nelle case come un animale. Eleni mi stringe il braccio. La sua famiglia è al sicuro oltre la collina, grazie a te — ma lei non ha voluto partire senza di te. I giannizzeri sono già nei vicoli. Da qui in poi, ogni scelta è una scelta di vita o di morte.',
+        next: 'sa_1',
+      },
+      sa_0: {
+        text: 'Il sacco comincia all\'imbrunire: urla, fiamme, il fumo che entra nelle case come un animale. Eleni mi stringe il braccio — suo padre è al porto, intrappolato con la sua barca. I giannizzeri sono già nei vicoli. Da qui in poi, ogni scelta è una scelta di vita o di morte.',
+        next: 'sa_1',
+      },
+      sa_1: {
+        text: '(una porta esplode in schegge a venti passi. Soldati. Tanti. Eleni mi tira per la manica) "Leonardo! DOVE?!"',
+        choices: [
+          { text: '"La chiesetta del papas: la cripta. Nessuno cerca i morti sotto una chiesa."', next: 'sa_cripta' },
+          { text: '"Il porto! Una barca qualsiasi, SUBITO!"', next: 'sa_molo' },
+          { text: '"Le mura. Se dobbiamo morire, muoiamo combattendo."', next: 'sa_breccia' },
+        ],
+      },
+      sa_molo: {
+        text: '(correte verso il porto. Errore mio: il porto è la prima cosa che i turchi hanno chiuso. I giannizzeri ci trovano schiacciati contro la porta di San Lazzaro, il mare alle spalle e nessuna barca. Nessuna.)',
+        effects: [
+          {
+            type: 'gameover',
+            title: 'Il molo',
+            text: 'Nel sacco di Famagosta nessuno uscì dal mare: il porto fu la prima porta chiusa. Lo sapevi già, dal tuo tempo. La prossima volta, fidati di chi quella città la conosce da sempre.',
+          },
+        ],
+        end: true,
+      },
+      sa_breccia: {
+        text: '(le mura fumano ancora. I difensori superstiti vi guardano arrivare con occhi vuoti: non c\'è più polvere, non ci sono più cannoni. Quando i giannizzeri salgono, Eleni mi grida qualcosa che non sento. L\'ultima cosa che vedo del 1571 è il leone di San Marco che brucia.)',
+        effects: [
+          {
+            type: 'gameover',
+            title: 'L\'ultima breccia',
+            text: 'Eroico. Inutile. Famagosta cadde e nessuna spada poteva impedirlo: la storia non si combatte di fronte, si aggira. Da qualche parte, in questa città, c\'è ancora un modo per arrivare all\'alba.',
+          },
+        ],
+        end: true,
+      },
+      sa_cripta: {
+        text: '(il papas apre senza una parola: sotto l\'altare, una botola, una cisterna che sa di incenso e terra. Tre giorni e tre notti nel buio, mentre sopra la città muore. Eleni piange solo la prima notte. La seconda dorme sulla mia spalla. La terza mi tiene la mano.)',
+        next: 'sa_via',
+      },
+      sa_via: {
+        text: '(la quarta notte: silenzio. Usciamo in una città di cenere e luna. Attraverso i giardini bruciati verso il castello — conosco una posterla, un corridoio... e in fondo al corridoio, quella porta bassa. Ma alla posterla, Eleni si ferma.)',
+        next: 'sa_addio',
+      },
+      sa_addio: {
+        speaker: 'eleni',
+        text: '(mi mette una mano sul petto, ferma) Io resto, Leonardo. La mia gente è QUI: i morti da piangere, i vivi da rifare. (sorride, con gli occhi pieni) Ma tu vai. Vai al tuo "molto lontano". E se è vero che il mare restituisce tutto... allora un giorno restituirà anche te. A me. [[Agapi]] mu. VAI.',
+        effects: [
+          { type: 'sound', id: 'memory' },
+          { type: 'scene', id: 'ruins_door' },
+        ],
+        end: true,
+      },
+    },
+  },
+
+  // ── Epilogo 2026: Eleni moderna ──────────────────────────────────────────
+  eleni_epilogo: {
+    id: 'eleni_epilogo',
+    entries: [{ node: 'em2_0' }],
+    nodes: {
+      em2_0: {
+        text: 'Tre giorni dopo, prima di ripartire, torno alle mura un\'ultima volta. C\'è una tavernetta di pesce incastrata tra due bastioni: sedie azzurre, reti appese, e una ragazza che sistema i tavoli. Mi vede e sorride. E io smetto di respirare: quella faccia la conosco. La conosco da quattrocentocinquantasei anni.',
+        next: 'em2_1',
+      },
+      em2_1: {
+        speaker: 'eleni_moderna',
+        text: 'Kalimera! Sedetevi dove volete: oggi c\'è polpo, e il pesce di mio padre — che è sempre il migliore del porto. (ti squadra, divertita) Tutto bene? Mi guardate come se aveste visto un fantasma.',
+        choices: [
+          { text: '"Quell\'ulivo dietro la taverna... quanti anni ha?"', next: 'em2_ulivo' },
+          { text: '"Il fantasma, forse, sono io. Come ti chiami?"', next: 'em2_nome' },
+        ],
+      },
+      em2_ulivo: {
+        speaker: 'eleni_moderna',
+        text: '(ride) Quello? Vecchissimo: la leggenda di famiglia dice che c\'era già quando i veneziani tenevano la città. La mia tris-tris-nonna ci legava i fazzoletti bianchi, al ramo più alto. Perché? Vi piacciono gli ulivi?',
+        next: 'em2_greco',
+      },
+      em2_nome: {
+        speaker: 'eleni_moderna',
+        text: '(si asciuga le mani e te ne tende una) Eleni. Come la nonna della nonna della mia nonna: in famiglia è tradizione, c\'è sempre una Eleni. (sorriso identico a un altro sorriso) Voi siete italiano, si sente. Ma avete qualcosa di strano... vi conosco già?',
+        next: 'em2_greco',
+      },
+      em2_greco: {
+        text: '(respiro. E poi, piano, in greco — nel greco del porto che ho imparato da un\'altra Eleni) "Ego tha eimai edo. Io sarò qui." (lei sgrana gli occhi) Ma... parlate greco! Con l\'accento del porto! Nessun italiano parla così! Dove l\'avete imparato?!',
+        choices: [
+          { text: '"Da una ragazza che vendeva il pesce. Tanto, tanto tempo fa."', next: 'em2_fin1' },
+          { text: '"È una lunga storia. Se hai dieci minuti... te la racconto davanti a un caffè."', next: 'em2_fin2' },
+        ],
+      },
+      em2_fin1: {
+        speaker: 'eleni_moderna',
+        text: '(ti fissa a lungo. Poi ride — una risata piena, IDENTICA — e indica un tavolo all\'ombra dell\'ulivo) Sedetevi, uomo-mistero. Il caffè lo offro io. Ma la storia la voglio TUTTA: anche le parti impossibili. Specialmente quelle.',
+        effects: [{ type: 'sound', id: 'fanfare' }, { type: 'finale' }],
+        end: true,
+      },
+      em2_fin2: {
+        speaker: 'eleni_moderna',
+        text: '(stacca il grembiule senza pensarci due volte) Per una lunga storia con un italiano che parla il greco del porto? Ho tutto il pomeriggio. (si siede davanti a te, e il sole le passa tra i capelli come in un ricordo) Cominciate. E non saltate niente.',
+        effects: [{ type: 'sound', id: 'fanfare' }, { type: 'finale' }],
         end: true,
       },
     },

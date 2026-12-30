@@ -260,8 +260,14 @@ export const SCENES: Record<string, Scene> = {
       },
       {
         id: 'querini_a2', label: 'Il castellano Querini', cursor: 'talk', rect: [83, 40, 9, 28], talk: 'querini_act2',
-        cond: { flag: 'act2' },
+        cond: { flag: 'act2', notFlag: 'act3' },
         examine: 'Il castellano conta le provviste con la faccia di chi fa i conti che non tornano.',
+        useOn: [{ item: 'telefono', effects: STREGONERIA }],
+      },
+      {
+        id: 'querini_a3', label: 'Il castellano Querini', cursor: 'talk', rect: [83, 40, 9, 28], talk: 'querini_act3',
+        cond: { flag: 'act3' },
+        examine: 'Il castellano non conta più le provviste: conta i giorni. E non fa finta che tornino, i conti.',
         useOn: [{ item: 'telefono', effects: STREGONERIA }],
       },
       {
@@ -275,8 +281,18 @@ export const SCENES: Record<string, Scene> = {
         examine: 'Chiuso e sbarrato. Due alabarde incrociate davanti: di qui non esce nessuno senza permesso. La città di Famagosta è a un passo... e irraggiungibile.',
       },
       {
+        id: 'scala_assedio', label: 'Su le mura', cursor: 'door', rect: [42, 28, 13, 13], goto: 'walls_siege',
+        cond: { flag: 'finale3_ready', notFlag: 'ritorno_2026' },
+        examine: 'Il camminamento. Il capitano mi aspetta lassù, con la decisione più difficile della sua vita.',
+      },
+      {
+        id: 'portone_assedio', label: 'Verso la città', cursor: 'door', rect: [92, 42, 8, 28], goto: 'market_siege',
+        cond: { flag: 'act3_intro' },
+        examine: 'Il portone è aperto, ma la città oltre non è più quella di giugno: adesso ha fame, e paura.',
+      },
+      {
         id: 'portone_aperto', label: 'Verso la città', cursor: 'door', rect: [92, 42, 8, 28], goto: 'market',
-        cond: { flag: 'act2_intro' },
+        cond: { flag: 'act2_intro', notFlag: 'act3' },
         examine: 'Il portone è aperto. La guardia vede il contrassegno e si toglie l\'elmo: "Passa, foresto."',
         effects: [{ type: 'narration', text: 'Oltre il portone, Famagosta mi investe come un\'onda: voci, odori, stoffe, animali, campane. Una città viva, ricca, felice. Che non sa niente.' }],
       },
@@ -309,7 +325,6 @@ export const SCENES: Record<string, Scene> = {
       },
       {
         id: 'querini_f', label: 'Il castellano', cursor: 'talk', rect: [60, 30, 20, 40], talk: 'querini_finale',
-        cond: { flag: 'finale_done' },
         examine: 'Sier Querini guarda l\'orizzonte, una mano sull\'elsa. Sembra aspettare qualcosa che non arriva.',
       },
       {
@@ -336,6 +351,11 @@ export const SCENES: Record<string, Scene> = {
       },
     ],
     hotspots: [
+      {
+        id: 'rissa_banco', label: 'Il banco del pesce', cursor: 'talk', rect: [28, 30, 14, 42], talk: 'confisca',
+        cond: { notFlag: 'confisca_fatta' },
+        examine: 'Al banco del pesce è successo qualcosa: guardie, una cesta rovesciata, una ragazza che urla.',
+      },
       {
         id: 'banco_spezie', label: 'Banco delle spezie', cursor: 'eye', rect: [0, 45, 24, 42],
         examine: 'Pepe, cannella, zafferano: una fortuna a cucchiaio. Nel 2026 questa piazza è un parcheggio. Preferisco il mercato.',
@@ -556,6 +576,11 @@ export const SCENES: Record<string, Scene> = {
     ],
     hotspots: [
       {
+        id: 'querini_n2', label: 'Il castellano', cursor: 'talk', rect: [8, 30, 18, 55], talk: 'querini_finale2',
+        cond: { notFlag: 'finale2_done' },
+        examine: 'Il castellano non riesce a stare fermo: va su e giù per il camminamento, contando i fuochi all\'orizzonte.',
+      },
+      {
         id: 'fuochi', label: 'I fuochi all\'orizzonte', cursor: 'eye', rect: [45, 32, 55, 50],
         examine: 'Lanterne di nave e fuochi di campo alle Saline. Trecentocinquanta vele, dice il guardiamarina. Io lo so già. Lo so da quattrocentocinquantasei anni.',
       },
@@ -566,6 +591,225 @@ export const SCENES: Record<string, Scene> = {
       {
         id: 'night_indietro', label: 'Scendi in cortile', cursor: 'door', rect: [14, 40, 12, 35], goto: 'courtyard',
         examine: 'Le scale che scendono al cortile.',
+      },
+    ],
+  },
+
+  // ═══ ATTO III — Il mercato dell'assedio ═══
+  market_siege: {
+    id: 'market_siege', title: 'Famagosta — il mercato della fame', image: '/scenes/market_siege.jpg', ambient: 'wind',
+    onEnter: [
+      { once: 'intro_market3', effects: [{ type: 'narration', text: 'Un anno dopo, lo stesso mercato. I banchi delle spezie sono chiusi, le sete un ricordo: al loro posto, una coda silenziosa per il pane. Ma in mezzo alla coda c\'è Eleni, che distribuisce il suo pesce come se fosse oro. E forse, adesso, lo è.' }] },
+    ],
+    hotspots: [
+      {
+        id: 'eleni_s', label: 'Eleni', cursor: 'talk', rect: [28, 30, 14, 42], talk: 'eleni_siege',
+        examine: 'Eleni, le maniche rimboccate, una cesta di pesce in braccio. L\'assedio non l\'ha piegata: l\'ha solo resa più testarda.',
+        useOn: [{ item: 'telefono', effects: STREGONERIA }],
+      },
+      {
+        id: 'calepio_s', label: "Fra' Calepio", cursor: 'talk', rect: [48, 35, 16, 45], talk: 'calepio_siege',
+        examine: 'Fra\' Calepio, seduto su una cassa: distribuisce pane con una mano e scrive la sua cronaca con l\'altra.',
+        useOn: [{ item: 'telefono', effects: STREGONERIA }],
+      },
+      {
+        id: 'coda_pane', label: 'La coda per il pane', cursor: 'eye', rect: [64, 40, 22, 45],
+        examine: 'Facce che un anno fa ridevano al mercato. Ognuno guarda il proprio piatto, e poi le mura, e poi il piatto. La fame è un nemico che non alza mai la voce.',
+      },
+      {
+        id: 'banchi_vuoti', label: 'I banchi chiusi', cursor: 'eye', rect: [0, 45, 24, 42],
+        examine: 'Il banco delle spezie, sprangato. Il padrone è sulle mura, a fare la guardia. Il pepe non serve, per difendere una città. Servono polvere, grano e coraggio: e il coraggio è l\'unica cosa che non manca.',
+      },
+      {
+        id: 'verso_porto3', label: 'Verso il porto', cursor: 'door', rect: [88, 20, 12, 26], goto: 'port_siege',
+        gotoCond: { flag: 'viveri_fatti' },
+        gotoBlockText: 'Prima c\'è da sfamare la gente: la cesta di Eleni non si porta da sola.',
+        examine: 'Giù per la discesa, il porto: le catene, la galera ferma, e la barca di Kyriakos.',
+      },
+      {
+        id: 'torna_castello3', label: 'Torna al castello', cursor: 'door', rect: [42, 4, 15, 22], goto: 'courtyard',
+        examine: 'Le mura del castello, sopra i tetti. Querini mi aspetta.',
+      },
+    ],
+  },
+
+  // ═══ ATTO III — Il porto delle catene ═══
+  port_siege: {
+    id: 'port_siege', title: 'Il porto delle catene', image: '/scenes/port_siege.jpg', ambient: 'sea',
+    onEnter: [
+      { once: 'intro_port3', effects: [{ type: 'narration', text: 'Il porto delle catene. A gennaio la speranza è passata di qui: quattro navi di sier Marcantonio Querini, il fratello del castellano, entrate di notte con polvere e grano. È durata un mese. Adesso la darsena è quasi vuota, e i pescatori guardano l\'orizzonte come si guarda una tomba.' }] },
+    ],
+    hotspots: [
+      {
+        id: 'kyriakos_s', label: 'Kyriakos', cursor: 'talk', rect: [22, 55, 22, 32], talk: 'kyriakos_siege',
+        examine: 'Kyriakos ripara la sua barca col furore silenzioso di chi sa qualcosa che non dice.',
+        useOn: [{ item: 'telefono', effects: STREGONERIA }],
+      },
+      {
+        id: 'catene_porto', label: 'Le catene del porto', cursor: 'eye', rect: [0, 30, 40, 25],
+        examine: 'Catene spesse come tronchi, calate a chiudere la darsena. Tengono fuori le navi turche. Tengono dentro anche noi.',
+      },
+      {
+        id: 'galera_ferma', label: 'La galera ferma', cursor: 'eye', rect: [46, 10, 28, 40],
+        examine: 'La galera veneziana, all\'ancora da mesi: senza viveri per i rematori non può più uscire in mare. Un cane da guardia troppo debole per abbaiare.',
+      },
+      {
+        id: 'torna_mercato3', label: 'Torna al mercato', cursor: 'door', rect: [34, 38, 9, 25], goto: 'market_siege',
+        examine: 'La salita verso il mercato.',
+      },
+    ],
+  },
+
+  // ═══ ATTO III — Le mura sotto il cannone ═══
+  walls_siege: {
+    id: 'walls_siege', title: 'Le mura — agosto 1571', image: '/scenes/walls_siege.jpg', ambient: 'wind',
+    onEnter: [
+      {
+        once: 'intro_walls3', effects: [
+          { type: 'narration', text: 'Agosto 1571. Undici mesi di assedio: sortite, mine, carestia. I bastioni tengono ancora, ma la polvere da sparo è finita, e con lei il rumore dei cannoni. Il silenzio, sulle mura, è la cosa più spaventosa che abbia mai sentito.' },
+          { type: 'dialogue', id: 'bragadin_siege' },
+        ],
+      },
+    ],
+    hotspots: [
+      {
+        id: 'bragadin_s', label: 'Il capitano Bragadin', cursor: 'talk', rect: [45, 15, 17, 50], talk: 'bragadin_siege',
+        examine: 'Marcantonio Bragadin. Un anno fa contava i sacchi di grano: adesso conta i giorni. Ha la stessa schiena dritta di allora.',
+      },
+      {
+        id: 'cannoni_muti', label: 'I cannoni muti', cursor: 'eye', rect: [0, 30, 30, 40],
+        examine: 'Bronzo freddo. Le ultime polveri sono andate a giugno, per respingere l\'ultima mina. Adesso i cannoni sono solo un modo elegante di dire: è finita.',
+      },
+      {
+        id: 'campo_turco', label: 'L\'accampamento ottomano', cursor: 'eye', rect: [45, 55, 55, 42],
+        examine: 'Tende rosse a perdita d\'occhio, e in mezzo il padiglione di Lala Mustafa Pascià. So cosa succederà lì dentro, il 5 agosto. L\'ho letto quattrocentocinquantasei anni dopo. Vorrei non averlo mai letto.',
+      },
+      {
+        id: 'alba_5agosto', label: 'L\'alba del 5 agosto', cursor: 'talk', rect: [70, 25, 28, 40], talk: 'scelta_finale',
+        cond: { flag: 'resa_decisa' },
+        examine: 'Il sole sta sorgendo sul giorno che conosco da sempre. È ora di scegliere dove essere.',
+      },
+      {
+        id: 'torna_cortile3', label: 'Scendi in cortile', cursor: 'door', rect: [0, 58, 14, 40], goto: 'courtyard',
+        examine: 'Le scale che riportano giù, al cortile.',
+      },
+    ],
+  },
+
+  // ═══ ATTO III — Il campo di Mustafa (finale negativo) ═══
+  surrender_camp: {
+    id: 'surrender_camp', title: 'L\'accampamento di Mustafa Pascià', image: '/scenes/surrender_camp.jpg', ambient: 'wind',
+    onEnter: [
+      {
+        once: 'intro_camp', effects: [
+          { type: 'narration', text: 'Il campo ottomano: un mare di tende rosse, cavalli, fuochi. E in mezzo, il padiglione del pascià, grande come una chiesa. Il seguito di Bragadin avanza in silenzio. Io sono l\'ultimo della fila, e il mio cuore batte più forte dei tamburi.' },
+          { type: 'dialogue', id: 'cerimonia' },
+        ],
+      },
+    ],
+    hotspots: [
+      {
+        id: 'seguito_campo', label: 'Il seguito del capitano', cursor: 'talk', rect: [10, 40, 25, 45], talk: 'cerimonia',
+        examine: 'Gli uomini di Bragadin, in fila verso il padiglione. Ognuno di loro ha un nome, una casa, una madre. Nessuno di loro tornerà.',
+      },
+      {
+        id: 'padiglione', label: 'Il padiglione del pascià', cursor: 'eye', rect: [30, 20, 40, 50],
+        examine: 'Dentro quella tenda, tra pochi minuti, la storia scriverà una delle sue pagine più nere. Ci sono entrato con le mie gambe.',
+      },
+      {
+        id: 'giannizzeri', label: 'I giannizzeri', cursor: 'eye', rect: [0, 30, 25, 55],
+        examine: 'Immobile come statue, e altrettanto pietosi. Non guardano noi: guardano il segnale che ancora non è arrivato.',
+      },
+    ],
+  },
+
+  // ═══ ATTO III — Il sacco del quartiere greco ═══
+  quarter_fire: {
+    id: 'quarter_fire', title: 'Il quartiere greco — il sacco', image: '/scenes/quarter_fire.jpg', ambient: 'wind',
+    onEnter: [
+      {
+        once: 'intro_quarter', effects: [
+          { type: 'narration', text: 'Il mio quartiere. Le case bianche e le porte blu, la santella della Panagia, i vicoli dove i bambini giocavano a "veneziani e turchi". Stanotte non è più il mio quartiere: è una trappola di fumo e grida. E da qualche parte, qui in mezzo, c\'è ancora una strada per uscirne vivi.' },
+          { type: 'dialogue', id: 'sacco' },
+        ],
+      },
+    ],
+    hotspots: [
+      {
+        id: 'eleni_q', label: 'Eleni', cursor: 'talk', rect: [40, 20, 20, 45], talk: 'sacco',
+        examine: 'Eleni, il viso rigato dalla cenere. Finché siamo insieme, una strada per uscirne vivi la troviamo.',
+      },
+      {
+        id: 'santella_fuoco', label: 'La santella della Panagia', cursor: 'eye', rect: [72, 12, 26, 45],
+        examine: 'Il lumino brucia ancora: qualcuno ha cambiato i fiori perfino oggi. Ogni. Giorno. Se c\'è una cosa che i turchi non prenderanno, è questa.',
+      },
+      {
+        id: 'vicoli_fuoco', label: 'I vicoli', cursor: 'eye', rect: [38, 40, 25, 25],
+        examine: 'Fumo, grida, porte sfondate. I bambini che giocavano a "veneziani e turchi": spero che stiano correndo più veloci di quanto giocassero.',
+      },
+    ],
+  },
+
+  // ═══ ATTO III — La porta bassa ═══
+  ruins_door: {
+    id: 'ruins_door', title: 'Il corridoio — la porta bassa', image: '/scenes/ruins_door.jpg', ambient: 'room',
+    onEnter: [
+      { once: 'intro_ruins', effects: [{ type: 'narration', text: 'Il corridoio del castello: lo riconoscerei tra mille. La stessa pietra, lo stesso odore di calce e fumo. E in fondo, lei: la porta bassa. Troppo bassa. Ci sono passato quattrocentocinquantasei anni fa — o domani mattina, dipende dai punti di vista. Dietro di me, voci turche e passi che corrono.' }] },
+    ],
+    hotspots: [
+      {
+        id: 'porta_bassa', label: 'La porta bassa', cursor: 'door', rect: [30, 25, 40, 60],
+        examine: 'La porta dove tutto è cominciato. Chino la testa, entro —',
+        effects: [
+          { type: 'narration', text: 'Chino la testa per passare sotto l\'architrave, proprio come quel giorno. E proprio come quel giorno, il mio naso sbaglia i conti di qualche centimetro...' },
+          { type: 'narration', text: 'BAM.' },
+          { type: 'narration', text: 'Buio. Poi voci. Una lingua che conosco benissimo, perché è la mia. Una mano che mi scuote. Una voce di donna: "Signore! Si è svegliato! Chiamate la guida!"' },
+          { type: 'flag', key: 'ritorno_2026' },
+          { type: 'sound', id: 'fall' },
+          { type: 'scene', id: 'modern_2026' },
+        ],
+      },
+      {
+        id: 'corridoio_torcia', label: 'Le torce', cursor: 'eye', rect: [0, 10, 20, 45],
+        examine: 'Le torce tremano: fuori, la città sta morendo. Ma questo corridoio, in qualche modo, è fuori dal tempo. Lo è sempre stato.',
+      },
+    ],
+  },
+
+  // ═══ ATTO III — Epilogo: Famagosta 2026 ═══
+  modern_2026: {
+    id: 'modern_2026', title: 'Famagosta — 2026', image: '/scenes/modern_2026.jpg', ambient: 'sea',
+    onEnter: [
+      {
+        once: 'intro_modern', effects: [
+          { type: 'narration', text: 'Apro gli occhi: sole, un cartello turistico, una scolaresca che ride. Il castello di Famagosta. Il MIO castello — solo che adesso ha i corrimano e i pannelli in plexiglass. È successo di nuovo. Sono tornato.' },
+          { type: 'narration', text: 'Valeria arriva di corsa: "Leonardo! Mezz\'ora che ti cerchiamo! Sei caduto? Ti sei fatto male?" Mezz\'ora. Quattordici mesi per me, mezz\'ora per il mondo. Le sorrido. Non saprei nemmeno da dove cominciare a spiegare.' },
+        ],
+      },
+    ],
+    hotspots: [
+      {
+        id: 'guida_2026', label: 'Valeria, la guida', cursor: 'eye', rect: [0, 30, 18, 50],
+        examine: 'Valeria mi fa la predica: "Nei castelli medievali le porte sono BASSE, ci si china sempre!". Lo so, Valeria. Lo so meglio di chiunque altro al mondo.',
+      },
+      {
+        id: 'telefono_2026', label: 'Il telefono', cursor: 'hand', rect: [20, 60, 12, 22],
+        examine: 'Riaccendo il telefono: 47% di batteria, trenta notifiche, data di oggi. Apro la galleria: l\'ultima foto sono io davanti alle mura, scattata prima della "caduta". Quelle mura. Le guardo DAVVERO, adesso.',
+      },
+      {
+        id: 'ulivo_2026', label: 'Qualcosa in tasca', cursor: 'hand', rect: [36, 55, 14, 25],
+        examine: 'In tasca, qualcosa punge le dita: un ramoscello d\'ulivo, secco ma intero. Vecchio di quattrocentocinquantasei anni... o di un\'estate, dipende dai punti di vista. Non è stato un sogno. Non è MAI stato un sogno.',
+        effects: [{ type: 'flag', key: 'prova_ulivo' }, { type: 'sound', id: 'memory' }],
+      },
+      {
+        id: 'cronaca_2026', label: 'La cronaca di Calepio', cursor: 'eye', rect: [52, 60, 16, 25],
+        cond: { flag: 'cronaca_promessa' },
+        examine: 'Cerco la cronaca di Angelo Calepio sul telefono. C\'è, digitalizzata, alla fine del volume terzo: "...e vi fu un FORESTO, che savea le cose future, e avvisò la terra: onde molti si salvarono." Ci sono anch\'io, fra\' Angelo. Ci sono anch\'io, in quelle pagine.',
+      },
+      {
+        id: 'eleni_2026', label: 'La ragazza della taverna', cursor: 'talk', rect: [70, 25, 26, 60], talk: 'eleni_epilogo',
+        cond: { flag: 'prova_ulivo' },
+        examine: 'Una tavernetta di pesce tra i bastioni, sedie azzurre. E una ragazza che sistema i tavoli. Il cuore mi batte come quel giorno al mercato, quattrocentocinquantasei anni fa.',
       },
     ],
   },
