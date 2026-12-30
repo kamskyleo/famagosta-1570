@@ -170,6 +170,7 @@ function applyEffects(fx: Effect[] | undefined) {
         break
       case 'actend':
         set({ phase: 'actend', dlg: null, narrQueue: [], pendingScene: null })
+        save()
         break
     }
   }
@@ -235,6 +236,8 @@ export const game = {
       emit()
       audio.ensure()
       audio.setAmbient(SCENES[state.scene]?.ambient ?? 'none')
+      // chi ha finito l'Atto I prosegue direttamente con l'Atto II
+      if (state.flags['finale_done'] && !state.flags['act2']) game.startAct2()
     } catch {
       game.newGame()
     }
@@ -393,6 +396,22 @@ export const game = {
 
   closeActEnd() {
     set({ phase: 'title' })
+  },
+
+  /** passa dall'Atto I all'Atto II */
+  startAct2() {
+    if (!state.flags['finale_done'] || state.flags['act2']) return
+    set({ phase: 'play' })
+    applyEffects([
+      { type: 'flag', key: 'act2' },
+      { type: 'scene', id: 'courtyard' },
+      { type: 'checkpoint' },
+      {
+        type: 'narration',
+        text: '2 giugno 1570. Il mattino dopo. Ho dormito tra i sacchi del magazzino, e ho sognato il mare pieno di vele. Ma quando Querini mi chiama sotto il portico, ha una lettera in mano e un lavoro per me: la città, finalmente, è aperta.',
+      },
+    ])
+    save()
   },
 }
 

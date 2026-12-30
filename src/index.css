@@ -263,6 +263,7 @@ button { font-family: inherit; cursor: pointer; }
 .panel-sub { font-size: 13.5px; font-style: italic; color: #6b5638; margin-bottom: 14px; }
 .panel-empty { font-style: italic; margin: 12px 0; }
 .gloss-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.gloss-lang { color: var(--blood); font-size: 16px; margin: 12px 0 8px; border-bottom: 1px solid #b89a5e; padding-bottom: 3px; }
 .gloss-entry { background: #fff8e8; border: 1px solid #b89a5e; border-radius: 8px; padding: 8px 10px; font-size: 14px; }
 .gloss-entry p { font-size: 12.5px; font-style: italic; color: #6b5638; margin-top: 3px; }
 .gloss-entry.locked { opacity: .35; text-align: center; }

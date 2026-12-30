@@ -96,6 +96,7 @@ export interface ItemDef {
 
 export interface WordDef {
   id: string
+  lang: 'veneto' | 'greco'
   word: string
   meaning: string
   note: string

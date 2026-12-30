@@ -104,10 +104,21 @@ export const SCENES: Record<string, Scene> = {
         examine: 'Il leone di San Marco, oro su rosso. L\'ho visto un minuto fa sul cartello turistico. Solo che adesso... è nuovo. Il tessuto è nuovo.',
       },
       {
+        id: 'bragadin', label: 'Il capitano Bragadin', cursor: 'talk', rect: [45, 15, 17, 50], talk: 'bragadin',
+        cond: { flag: 'act2' },
+        examine: 'Marcantonio Bragadin, capitano di Famagosta. Nella mia guida turistica del 2026 è una fotografia su un pannello. Qui è un uomo stanco, vivo, che conta i sacchi di grano.',
+      },
+      {
         id: 'porta_mag', label: 'Verso il magazzino', cursor: 'door', rect: [6, 10, 15, 55], goto: 'storeroom',
+        cond: { notFlag: 'act2' },
         gotoCond: { flag: 'interrogation_done' },
         gotoBlockText: 'Il sergente mi inchioda con lo sguardo. Meglio non muovermi, per ora.',
         examine: 'Un arco che dà sul corridoio. Piero ha detto: il magazzino è là.',
+      },
+      {
+        id: 'porta_cort', label: 'Verso il cortile', cursor: 'door', rect: [6, 10, 15, 55], goto: 'courtyard',
+        cond: { flag: 'act2' },
+        examine: 'La porta che riporta al cortile. Bragadin rimane alle sue carte: quando avrò qualcosa di solido, lui sarà qui.',
       },
       {
         id: 'zorzi', label: 'Sier Zorzi', cursor: 'talk', rect: [68, 16, 24, 60], talk: 'zorzi_guard',
@@ -204,6 +215,11 @@ export const SCENES: Record<string, Scene> = {
         examine: 'La torre in fondo al cortile: da lì si sale al camminamento. Da lassù si vede il mare.',
       },
       {
+        id: 'scala_notte', label: 'Monta di guardia', cursor: 'door', rect: [42, 28, 13, 13], goto: 'walls_night',
+        cond: { flag: 'finale2_ready', notFlag: 'finale2_done' },
+        examine: 'È quasi sera. Stanotte si monta di guardia doppia: Querini mi aspetta sul camminamento.',
+      },
+      {
         id: 'pozzo', label: 'Il pozzo', cursor: 'eye', rect: [36, 42, 24, 36],
         examine: 'Un pozzo di pietra con un secchio... e una corda sfilacciata, tagliata di netto. L\'acqua è laggiù, irraggiungibile.',
         useOn: [
@@ -238,12 +254,31 @@ export const SCENES: Record<string, Scene> = {
       },
       {
         id: 'querini_c', label: 'Un ufficiale sotto il portico', cursor: 'talk', rect: [83, 40, 9, 28], talk: 'querini',
+        cond: { notFlag: 'act2' },
         examine: 'Un uomo fermo sotto il portico, in abiti ricchi. Non è un soldato qualsiasi: tutti gli altri gli girano alla larga.',
         useOn: [{ item: 'telefono', effects: STREGONERIA }],
       },
       {
+        id: 'querini_a2', label: 'Il castellano Querini', cursor: 'talk', rect: [83, 40, 9, 28], talk: 'querini_act2',
+        cond: { flag: 'act2' },
+        examine: 'Il castellano conta le provviste con la faccia di chi fa i conti che non tornano.',
+        useOn: [{ item: 'telefono', effects: STREGONERIA }],
+      },
+      {
+        id: 'sala_guardie', label: 'Sala delle guardie', cursor: 'door', rect: [62, 12, 30, 24], goto: 'guardroom',
+        cond: { flag: 'act2' },
+        examine: 'Sotto il portico, la sala delle guardie: mappe, ordini, e da qualche giorno anche il capitano Bragadin in persona.',
+      },
+      {
         id: 'portone', label: 'Il portone della città', cursor: 'eye', rect: [92, 42, 8, 28],
+        cond: { notFlag: 'act2_intro' },
         examine: 'Chiuso e sbarrato. Due alabarde incrociate davanti: di qui non esce nessuno senza permesso. La città di Famagosta è a un passo... e irraggiungibile.',
+      },
+      {
+        id: 'portone_aperto', label: 'Verso la città', cursor: 'door', rect: [92, 42, 8, 28], goto: 'market',
+        cond: { flag: 'act2_intro' },
+        examine: 'Il portone è aperto. La guardia vede il contrassegno e si toglie l\'elmo: "Passa, foresto."',
+        effects: [{ type: 'narration', text: 'Oltre il portone, Famagosta mi investe come un\'onda: voci, odori, stoffe, animali, campane. Una città viva, ricca, felice. Che non sa niente.' }],
       },
     ],
   },
@@ -278,8 +313,259 @@ export const SCENES: Record<string, Scene> = {
         examine: 'Sier Querini guarda l\'orizzonte, una mano sull\'elsa. Sembra aspettare qualcosa che non arriva.',
       },
       {
+        id: 'eleni_mura', label: 'Eleni', cursor: 'talk', rect: [36, 35, 12, 40], talk: 'eleni_mura',
+        cond: { flag: 'udienza_fatta', notFlag: 'finale2_ready' },
+        examine: 'Eleni è salita sulle mura con una scusa qualsiasi. Il vento le porta via il fazzoletto e lei lo lascia fare, ridendo.',
+      },
+      {
         id: 'scala_giu', label: 'Scendi in cortile', cursor: 'door', rect: [0, 58, 14, 40], goto: 'courtyard',
         examine: 'Le scale che riportano giù, al cortile.',
+      },
+    ],
+  },
+
+  // ═══ ATTO II — Il mercato ═══
+  market: {
+    id: 'market', title: 'Famagosta — il mercato', image: '/scenes/market_1570.jpg', ambient: 'sea',
+    onEnter: [
+      {
+        once: 'intro_market', effects: [
+          { type: 'narration', text: 'Il mercato di Famagosta: spezie d\'Oriente, seta, olio, vino, e un brusio di lingue che non finisce mai. E poi il profumo — pesce fresco su marmo bianco.' },
+          { type: 'dialogue', id: 'confisca', },
+        ],
+      },
+    ],
+    hotspots: [
+      {
+        id: 'banco_spezie', label: 'Banco delle spezie', cursor: 'eye', rect: [0, 45, 24, 42],
+        examine: 'Pepe, cannella, zafferano: una fortuna a cucchiaio. Nel 2026 questa piazza è un parcheggio. Preferisco il mercato.',
+      },
+      {
+        id: 'banco_eleni', label: 'Eleni', cursor: 'talk', rect: [28, 30, 14, 42], talk: 'eleni_mercato',
+        cond: { flag: 'eleni_conosciuta' },
+        examine: 'Eleni al suo banco, di nuovo padrona del suo pesce.',
+        useOn: [{ item: 'telefono', effects: STREGONERIA }],
+      },
+      {
+        id: 'banco_eleni_freddo', label: 'La pescivendola', cursor: 'talk', rect: [28, 30, 14, 42], talk: 'eleni_freda',
+        cond: { flag: 'mercato_zitto', notFlag: 'eleni_conosciuta' },
+        examine: 'La ragazza della confisca. Mi ha visto guardare senza fare niente. Devo rimediare.',
+      },
+      {
+        id: 'banco_tessuti', label: 'Banco dei tessuti', cursor: 'eye', rect: [85, 28, 15, 52],
+        examine: 'Sete di Damasco e velluti di Venezia. Una stoffa rossa e oro mi ricorda qualcosa... lo stendardo. È ovunque, quel leone.',
+      },
+      {
+        id: 'verso_cattedrale', label: 'Verso San Nicola', cursor: 'door', rect: [30, 0, 16, 26], goto: 'cathedral',
+        examine: 'In fondo alla piazza, le torri gotiche della cattedrale di San Nicola.',
+      },
+      {
+        id: 'verso_porto', label: 'Verso il porto', cursor: 'door', rect: [67, 20, 18, 22], goto: 'port',
+        examine: 'Giù per la discesa, il porto: barche, reti e il Barilotto.',
+      },
+      {
+        id: 'verso_quartiere', label: 'Il quartiere greco', cursor: 'door', rect: [0, 22, 10, 24], goto: 'greek_quarter',
+        gotoCond: { flag: 'eleni_conosciuta' },
+        gotoBlockText: 'I vicoli si attorcigliano su se stessi: senza una guida, mi perderei in dieci passi.',
+        examine: 'Un vicolo bianco e blu che scende verso il quartiere greco.',
+      },
+      {
+        id: 'verso_castello', label: 'Torna al castello', cursor: 'door', rect: [46, 4, 15, 22], goto: 'courtyard',
+        examine: 'Le mura del castello, sopra i tetti.',
+      },
+    ],
+  },
+
+  // ═══ ATTO II — La cattedrale di San Nicola ═══
+  cathedral: {
+    id: 'cathedral', title: 'Piazza San Nicola', image: '/scenes/cathedral_1570.jpg', ambient: 'sea',
+    onEnter: [
+      { once: 'intro_cath', effects: [{ type: 'narration', text: 'La cattedrale di San Nicola: guglie gotiche e un rosone che sembra scolpito nella luce. Nel 2026 l\'ho vista con altri occhi: è la moschea di Lala Mustafa Pascià. Tra un anno, il suo nome cambierà. Per ora è solo... bellissima.' }] },
+    ],
+    hotspots: [
+      {
+        id: 'rosone', label: 'Il rosone', cursor: 'eye', rect: [38, 8, 40, 48],
+        examine: 'Pietra e luce. Penso a quanti matrimoni, funerali e preghiere ha visto... e a quello che vedrà. Se solo i muri potessero scegliere.',
+      },
+      {
+        id: 'fedeli', label: 'I fedeli', cursor: 'eye', rect: [38, 58, 42, 32],
+        examine: 'Nobili veneziani in velluto entrano dalla porta grande; donne greche con la candela entrano dalla porticina laterale. Stessa fede? Stesso Dio. Diversi gradini.',
+      },
+      {
+        id: 'scriptorium_porta', label: 'La casa del domenicano', cursor: 'door', rect: [25, 46, 14, 30], goto: 'scriptorium',
+        examine: 'Una porticina laterale: fra\' Calepio vive e scrive qui.',
+      },
+      {
+        id: 'cath_indietro', label: 'Torna al mercato', cursor: 'door', rect: [80, 62, 20, 36], goto: 'market',
+        examine: 'La piazza del mercato, alle spalle.',
+      },
+    ],
+  },
+
+  // ═══ ATTO II — Lo scriptorium di fra' Calepio ═══
+  scriptorium: {
+    id: 'scriptorium', title: "Lo studio di fra' Calepio", image: '/scenes/scriptorium_1570.jpg', ambient: 'room',
+    onEnter: [
+      { once: 'intro_scr', effects: [{ type: 'narration', text: 'Candele, pergamene, odore di cera e inchiostro. Un astrolabio d\'ottone lucica tra i codici. E un frate domenicano che scrive, scrive, scrive — come se il tempo avesse fretta.' }] },
+    ],
+    hotspots: [
+      {
+        id: 'calepio', label: "Fra' Calepio", cursor: 'talk', rect: [10, 25, 30, 70], talk: 'calepio',
+        examine: 'Fra\' Angelo Calepio, domenicano. La sua cronaca esiste davvero: nel 2026 si può ancora leggere. Chissà se ci sono anch\'io, in quelle pagine.',
+        useOn: [{ item: 'telefono', effects: STREGONERIA }],
+      },
+      {
+        id: 'astrolabio', label: 'L\'astrolabio', cursor: 'eye', rect: [37, 28, 13, 22],
+        examine: 'Ottone inciso: misura le stelle. In un mondo senza orologi precisi, questo disco e l\'almanacco sono il massimo della tecnologia. Il mio telefono scarico gli fa una pippa.',
+      },
+      {
+        id: 'codici', label: 'I codici', cursor: 'eye', rect: [0, 10, 22, 45],
+        examine: 'Pile di manoscritti: cronache, effemeridi, lettere da Candia e da Venezia. La biblioteca di un uomo che vuole capire tutto.',
+      },
+      {
+        id: 'scr_finestra', label: 'La finestra sul mare', cursor: 'eye', rect: [55, 5, 22, 40],
+        examine: 'Il mare, calmo e innocente. Da qualche parte là fuori, una flotta sta navigando verso di noi.',
+      },
+      {
+        id: 'scr_indietro', label: 'Torna in piazza', cursor: 'door', rect: [0, 55, 8, 40], goto: 'cathedral',
+        examine: 'La porticina che dà sulla piazza.',
+      },
+    ],
+  },
+
+  // ═══ ATTO II — Il porto ═══
+  port: {
+    id: 'port', title: 'Il porto di Famagosta', image: '/scenes/port_1570.jpg', ambient: 'sea',
+    onEnter: [
+      { once: 'intro_port', effects: [{ type: 'narration', text: 'Il porto: catrame, sale, reti bagnate. Una galera veneziana dorme all\'ancora come un cane da guardia. E il Barilotto, la taverna del molo, già piena di voci anche se non è ancora sera.' }] },
+    ],
+    hotspots: [
+      {
+        id: 'kyriakos', label: 'Kyriakos', cursor: 'talk', rect: [22, 55, 22, 32], talk: 'kyriakos',
+        examine: 'Kyriakos rammenda la rete con la stessa tenerezza di un orso che spella un coniglio.',
+        useOn: [{ item: 'telefono', effects: STREGONERIA }],
+      },
+      {
+        id: 'barca_kyriakos', label: 'La barca di Kyriakos', cursor: 'door', rect: [60, 62, 38, 34], goto: 'village',
+        cond: { flag: 'invito' },
+        examine: 'Kyriakos batte la mano sulla tolda: "Sali, xenos. E non bagnarti i piedi, che le scarpe da scrivano costano."',
+      },
+      {
+        id: 'galera', label: 'La galera veneziana', cursor: 'eye', rect: [46, 10, 28, 45],
+        examine: 'Centoventi remi, un sperone di bronzo, il leone a poppa. Quando arriveranno le trecento, sarà sola. Penso "sarà sola" e mi viene un nodo in gola.',
+      },
+      {
+        id: 'taverna', label: 'Taverna del Barilotto', cursor: 'eye', rect: [0, 4, 32, 50],
+        cond: { notFlag: 'taverna_fatta' },
+        examine: 'Voci e odore di vino tagliato. Il retro è buio: di giorno non si sente niente, e di notte senza luce non ci si avvicina.',
+        useOn: [
+          {
+            item: 'lanterna',
+            text: 'Aspetto il buio. Con la lanterna spenta in mano mi apposto dietro le botti del retro. Voci basse, due lingue: "—To karavi tha erthi stis Salines, nychta choris feggari. —La nave verrà alle Saline, notte senza luna. Dopo, il prezzo del pesce non importerà più a nessuno." (risate) Luogo e data, da bocche nemiche. Ora ho tutto.',
+            effects: [
+              { type: 'flag', key: 'taverna_fatta' },
+              { type: 'memory', id: 'salines' },
+              { type: 'item', id: 'testimonianza' },
+              { type: 'sound', id: 'sting' },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'pescatori', label: 'I pescatori', cursor: 'eye', rect: [0, 55, 14, 38],
+        examine: 'Rammendano, imprecano, ridono. Nessuno di loro ha paura del mare. Il mare, tra un mese, avrà paura di loro mancare.',
+      },
+      {
+        id: 'port_indietro', label: 'Torna al mercato', cursor: 'door', rect: [34, 38, 9, 25], goto: 'market',
+        examine: 'La salita verso il mercato.',
+      },
+    ],
+  },
+
+  // ═══ ATTO II — Il quartiere greco ═══
+  greek_quarter: {
+    id: 'greek_quarter', title: 'Il quartiere greco', image: '/scenes/greek_quarter_1570.jpg', ambient: 'sea',
+    onEnter: [
+      { once: 'intro_greek', effects: [{ type: 'narration', text: 'Un altro mondo: case bianche e porte blu, panni stesi, icone che vegliamo dagli angoli. Qui il veneto suona stonato e il greco scorre come il vino. La santella della Panagia brilla di un lumino sempre acceso.' }] },
+    ],
+    hotspots: [
+      {
+        id: 'casa_eleni', label: 'Casa di Eleni', cursor: 'talk', rect: [18, 10, 22, 55], talk: 'eleni_casa',
+        examine: 'Una porta azzurra con una ghirlanda di origano secco. La casa di Kyriakos ed Eleni.',
+        useOn: [{ item: 'telefono', effects: STREGONERIA }],
+      },
+      {
+        id: 'santella', label: 'La santella della Panagia', cursor: 'eye', rect: [72, 12, 26, 45],
+        examine: 'Una nicchia con un\'icona della Madre di Dio, fiori freschi e un lumino. Qualcuno cambia i fiori ogni giorno. Ogni. Giorno.',
+      },
+      {
+        id: 'vicoli', label: 'I vicoli', cursor: 'eye', rect: [38, 40, 25, 25],
+        examine: 'Bianco, blu, bougainvillea. Bambini che giocano a "veneziani e turchi": i turchi vincono sempre. Lo trovo... significativo.',
+      },
+      {
+        id: 'gatto', label: 'Il gatto', cursor: 'eye', rect: [61, 50, 10, 15],
+        examine: 'Un gatto dorme sul muretto, indifferente a veneziani, turchi e viaggiatori del tempo. Il padrone vero del quartiere.',
+      },
+      {
+        id: 'greek_indietro', label: 'Torna al mercato', cursor: 'door', rect: [40, 70, 22, 30], goto: 'market',
+        examine: 'Verso la piazza del mercato.',
+      },
+    ],
+  },
+
+  // ═══ ATTO II — Il villaggio presso le Saline ═══
+  village: {
+    id: 'village', title: 'Il villaggio presso le Saline', image: '/scenes/village_1570.jpg', ambient: 'sea',
+    onEnter: [
+      { once: 'intro_vill', effects: [{ type: 'narration', text: 'Mezza giornata di mare verso sud: case bianche, barche tirate a secco, il lago salato che luccica rosa dietro gli ulivi. Il villaggio di Eleni. Tranquillo come un disegno — e proprio qui, tra poche settimane, sbarcheranno trecentocinquanta navi.' }] },
+    ],
+    hotspots: [
+      {
+        id: 'proedros', label: 'Il proedros', cursor: 'talk', rect: [8, 55, 18, 40], talk: 'proedros',
+        examine: 'Il capo del villaggio: bastone d\'ulivo, sopracciglia bianche, e settant\'anni di diffidenza verso chiunque arrivi dal mare.',
+      },
+      {
+        id: 'barche_secco', label: 'Le barche a secco', cursor: 'eye', rect: [30, 50, 35, 32],
+        examine: 'Barche capovolte come tartarughe addormentate. La sussistenza di un villaggio intero, appoggiata sulla sabbia.',
+      },
+      {
+        id: 'lago_salato', label: 'Il lago salato', cursor: 'eye', rect: [55, 33, 45, 16],
+        examine: 'Rosa e immobile. La guida del 2026 diceva che d\'inverno si riempie di fenicotteri. Oggi è solo un foglio di vetro rosa.',
+      },
+      {
+        id: 'asino', label: 'L\'asino', cursor: 'eye', rect: [75, 55, 15, 35],
+        examine: 'Un asino all\'ombra dell\'ulivo. Mi guarda con l\'indifferenza millenaria di chi ha visto passare persiani, romani, crociati e veneziani. Forse ha ragione lui.',
+      },
+      {
+        id: 'vill_indietro', label: 'Torna al porto', cursor: 'door', rect: [88, 45, 12, 40], goto: 'port',
+        examine: 'La barca che riporta a Famagosta.',
+      },
+    ],
+  },
+
+  // ═══ ATTO II — Le mura, notte del 2 luglio ═══
+  walls_night: {
+    id: 'walls_night', title: 'Le mura — notte senza luna', image: '/scenes/walls_night_1570.jpg', ambient: 'wind',
+    onEnter: [
+      {
+        once: 'intro_night', effects: [
+          { type: 'narration', text: '2 luglio 1570. Notte senza luna. Le torce delle mura tremano nel vento, e all\'orizzonte... all\'orizzonte il mare è pieno di fuochi. Centinaia. Come stelle cadute in acqua.' },
+          { type: 'dialogue', id: 'querini_finale2' },
+        ],
+      },
+    ],
+    hotspots: [
+      {
+        id: 'fuochi', label: 'I fuochi all\'orizzonte', cursor: 'eye', rect: [45, 32, 55, 50],
+        examine: 'Lanterne di nave e fuochi di campo alle Saline. Trecentocinquanta vele, dice il guardiamarina. Io lo so già. Lo so da quattrocentocinquantasei anni.',
+      },
+      {
+        id: 'torce', label: 'Le torce delle mura', cursor: 'eye', rect: [0, 22, 18, 45],
+        examine: 'Le sentinelle le riaccendono a turno. Da stanotte, nessuno a Famagosta dormirà più davvero.',
+      },
+      {
+        id: 'night_indietro', label: 'Scendi in cortile', cursor: 'door', rect: [14, 40, 12, 35], goto: 'courtyard',
+        examine: 'Le scale che scendono al cortile.',
       },
     ],
   },

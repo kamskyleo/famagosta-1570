@@ -74,28 +74,42 @@ function TopBar() {
 
 function GlossPanel({ close }: { close: () => void }) {
   const s = useGame()
+  const langs: { id: 'veneto' | 'greco'; title: string }[] = [
+    { id: 'veneto', title: 'Veneto (la lingua del castello)' },
+    { id: 'greco', title: 'Greco (la lingua del porto)' },
+  ]
   return (
     <div className="panel" onClick={close}>
       <div className="panel-card" onClick={(e) => e.stopPropagation()}>
-        <h2>📖 Glossario veneto</h2>
+        <h2>📖 Glossario</h2>
         <p className="panel-sub">Le parole che senti si annotano qui. Clicca le parole sottolineate nei dialoghi per impararle.</p>
-        <div className="gloss-grid">
-          {WORDS.map((w) => {
-            const known = s.words.includes(w.id)
-            return (
-              <div key={w.id} className={`gloss-entry ${known ? '' : 'locked'}`}>
-                {known ? (
-                  <>
-                    <strong>{w.word}</strong> <span className="gloss-meaning">= {w.meaning}</span>
-                    <p>{w.note}</p>
-                  </>
-                ) : (
-                  <strong>· · ·</strong>
-                )}
+        {langs.map((L) => {
+          const ws = WORDS.filter((w) => w.lang === L.id)
+          const knownCount = ws.filter((w) => s.words.includes(w.id)).length
+          if (L.id === 'greco' && knownCount === 0 && !s.flags['act2']) return null
+          return (
+            <div key={L.id}>
+              <h3 className="gloss-lang">{L.title} · {knownCount}/{ws.length}</h3>
+              <div className="gloss-grid">
+                {ws.map((w) => {
+                  const known = s.words.includes(w.id)
+                  return (
+                    <div key={w.id} className={`gloss-entry ${known ? '' : 'locked'}`}>
+                      {known ? (
+                        <>
+                          <strong>{w.word}</strong> <span className="gloss-meaning">= {w.meaning}</span>
+                          <p>{w.note}</p>
+                        </>
+                      ) : (
+                        <strong>· · ·</strong>
+                      )}
+                    </div>
+                  )
+                })}
               </div>
-            )
-          })}
-        </div>
+            </div>
+          )
+        })}
         <button className="btn" onClick={close}>Chiudi</button>
       </div>
     </div>
@@ -192,7 +206,14 @@ function DialogueLayer() {
                   <VenText text={c.text} />
                 </button>
               ))}
-              {choices.length === 0 && <em className="no-choice">Non hai niente da dire… (forse ti manca un ricordo o un oggetto)</em>}
+              {choices.length === 0 && (
+                <div className="choices">
+                  <em className="no-choice">Non hai ancora le prove o le parole giuste per convincerlo…</em>
+                  <button className="choice" onClick={(e) => { e.stopPropagation(); game.choose({ text: '' }) }}>
+                    Meglio tornare più tardi.
+                  </button>
+                </div>
+              )}
             </div>
           ) : (
             <span className="continua">continua ▸</span>
@@ -312,22 +333,30 @@ function GameOverOverlay() {
 
 function ActEndOverlay() {
   const s = useGame()
+  const isAct2 = !!s.flags['finale2_done']
   return (
     <div className="overlay gold">
       <div className="overlay-card">
-        <div className="title-kicker">Fine dell&apos;Atto I</div>
-        <h2>Lo Smarrimento</h2>
+        <div className="title-kicker">{isAct2 ? "Fine dell'Atto II" : "Fine dell'Atto I"}</div>
+        <h2>{isAct2 ? 'La città prima della tempesta' : 'Lo Smarrimento'}</h2>
         <p>
-          Il primo giugno 1570 sta finendo. La flotta ottomana è in mare, Bragadin è ancora vivo,
-          e tu sei l&apos;unico uomo di Famagosta a sapere cosa accadrà.
+          {isAct2
+            ? 'Trecentocinquanta vele sono alla fonda delle Saline. Nicosia ha settanta giorni, Famagosta undici mesi. Ma stanotte sai anche un\'altra cosa: hai qualcuno da proteggere, e non vuoi più tornare a casa.'
+            : 'Il primo giugno 1570 sta finendo. La flotta ottomana è in mare, Bragadin è ancora vivo, e tu sei l\'unico uomo di Famagosta a sapere cosa accadrà.'}
         </p>
         <div className="stats">
-          <div><strong>{s.words.length}</strong><span>parole di veneto imparate</span></div>
-          <div><strong>{s.mems.length}</strong><span>ricordi della visita</span></div>
+          <div><strong>{s.words.length}</strong><span>parole imparate</span></div>
+          <div><strong>{s.mems.length}</strong><span>ricordi e prove</span></div>
           <div><strong>{s.susp}%</strong><span>sospetto finale</span></div>
         </div>
-        <p className="next-act">Atto II — <strong>La città prima della tempesta</strong> · in arrivo</p>
-        <button className="btn primary" onClick={() => game.closeActEnd()}>Torna al titolo</button>
+        {!isAct2 && (
+          <>
+            <p className="next-act">Atto II — <strong>La città prima della tempesta</strong> · pronto</p>
+            <button className="btn primary" onClick={() => game.startAct2()}>Continua — Atto II</button>
+          </>
+        )}
+        {isAct2 && <p className="next-act">Atto III — <strong>L&apos;assedio</strong> · in arrivo</p>}
+        <button className="btn" onClick={() => game.closeActEnd()}>Torna al titolo</button>
       </div>
     </div>
   )

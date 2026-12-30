@@ -31,7 +31,24 @@ export const ITEMS: Record<string, ItemDef> = {
   },
   contrassegno: {
     id: 'contrassegno', name: 'Contrassegno del castellano', icon: '🦁',
-    desc: 'Un dischetto di legno col leone di San Marco inciso. Con questo, le scale delle mura si aprono.',
+    desc: 'Un dischetto di legno col leone di San Marco inciso. Con questo, le scale delle mura si aprono — e ora anche il portone della città.',
+    passive: true,
+  },
+  lettera_querini: {
+    id: 'lettera_querini', name: 'Lettera per fra\' Calepio', icon: '✉️',
+    desc: 'Sigillata col ceralacca del castellano. Indirizzata a fra\' Angelo Calepio, domenicano di San Nicola.',
+  },
+  appunti: {
+    id: 'appunti', name: 'Appunti dell\'almanacco', icon: '🌑',
+    desc: 'La mano di fra\' Calepio: "Luna nuova: notte del 2 luglio 1570". Una data che vale più di mille soldati.',
+  },
+  testimonianza: {
+    id: 'testimonianza', name: 'Voci della taverna', icon: '👂',
+    desc: 'Sentito coi tuoi orecchi al Barilotto: "la nave verrà alle Saline, notte senza luna". Luogo e data, da bocche nemiche.',
+  },
+  ulivo: {
+    id: 'ulivo', name: 'Ramoscello d\'ulivo', icon: '🌿',
+    desc: 'Dal villaggio di Eleni, presso le Saline. Profuma di vento e di sale. "Perché tu possa ricordarti com\'era."',
     passive: true,
   },
 }
