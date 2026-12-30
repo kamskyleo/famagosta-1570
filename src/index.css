@@ -110,6 +110,13 @@ button { font-family: inherit; cursor: pointer; }
   border: none;
   border-radius: 10px;
 }
+.hotspot:disabled { pointer-events: none; }
+.scene-blocker {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  cursor: pointer;
+}
 .hotspot.lit {
   background: radial-gradient(ellipse at center, rgba(232,201,126,.22), rgba(232,201,126,0) 70%);
   outline: 1px dashed rgba(232,201,126,.5);

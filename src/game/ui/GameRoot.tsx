@@ -128,17 +128,28 @@ function SceneView() {
   const s = useGame()
   const scene = SCENES[s.scene]
   const [hover, setHover] = useState<Hotspot | null>(null)
-  const [showAll, setShowAll] = useState(false)
+  // su schermi touch i punti di interesse sono già evidenziati
+  const [showAll, setShowAll] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches,
+  )
   useEffect(() => { setHover(null) }, [s.scene])
   if (!scene) return null
   const hs = visibleHotspots()
+  const busy = s.narrQueue.length > 0 || !!s.dlg
   return (
     <div className="scene-wrap">
       <div className="scene-box">
         <img src={scene.image} alt={scene.title} draggable={false} />
+        {busy && (
+          <div
+            className="scene-blocker"
+            onClick={() => { if (s.narrQueue.length > 0) game.advanceNarration() }}
+          />
+        )}
         {hs.map((h) => (
           <button
             key={h.id}
+            disabled={busy}
             className={`hotspot ${hover?.id === h.id || showAll ? 'lit' : ''}`}
             style={{ left: `${h.rect[0]}%`, top: `${h.rect[1]}%`, width: `${h.rect[2]}%`, height: `${h.rect[3]}%` }}
             onMouseEnter={() => { setHover(h); audio.play('hover') }}

@@ -21,6 +21,8 @@ interface State extends Snapshot {
   sel: string | null
   dlg: { tree: string; node: string } | null
   narrQueue: string[]
+  /** scena da raggiungere appena la coda di narrazione si svuota */
+  pendingScene: string | null
   checkpoint: Snapshot | null
   over: { title: string; text: string } | null
   muted: boolean
@@ -41,6 +43,7 @@ let state: State = {
   sel: null,
   dlg: null,
   narrQueue: [],
+  pendingScene: null,
   checkpoint: null,
   over: null,
   muted: typeof localStorage !== 'undefined' && localStorage.getItem('famagosta1570-muted') === '1',
@@ -143,7 +146,7 @@ function applyEffects(fx: Effect[] | undefined) {
         break
       }
       case 'scene':
-        goScene(e.id)
+        requestScene(e.id)
         break
       case 'narration':
         set({ narrQueue: [...state.narrQueue, e.text] })
@@ -163,10 +166,10 @@ function applyEffects(fx: Effect[] | undefined) {
         break
       }
       case 'gameover':
-        set({ phase: 'over', over: { title: e.title, text: e.text }, dlg: null })
+        set({ phase: 'over', over: { title: e.title, text: e.text }, dlg: null, narrQueue: [], pendingScene: null })
         break
       case 'actend':
-        set({ phase: 'actend', dlg: null })
+        set({ phase: 'actend', dlg: null, narrQueue: [], pendingScene: null })
         break
     }
   }
@@ -180,10 +183,19 @@ function pickEntry(treeId: string): string | null {
 }
 
 // ── navigazione ─────────────────────────────────────────────────────────────
+/** cambia scena subito, oppure attende che il giocatore chiuda i testi aperti */
+function requestScene(id: string) {
+  if (state.narrQueue.length > 0 || state.dlg) {
+    set({ pendingScene: id })
+  } else {
+    goScene(id)
+  }
+}
+
 function goScene(id: string) {
   const sc = SCENES[id]
   if (!sc) return
-  set({ scene: id, sel: null })
+  set({ scene: id, sel: null, pendingScene: null })
   audio.setAmbient(sc.ambient)
   for (const h of sc.onEnter ?? []) {
     if (!state.flags[h.once]) {
@@ -198,7 +210,7 @@ function goScene(id: string) {
 export const game = {
   newGame() {
     const muted = state.muted
-    state = { ...initialSnapshot, phase: 'play', sel: null, dlg: null, narrQueue: [], checkpoint: null, over: null, muted }
+    state = { ...initialSnapshot, phase: 'play', sel: null, dlg: null, narrQueue: [], pendingScene: null, checkpoint: null, over: null, muted }
     emit()
     audio.ensure()
     goScene('piazza')
@@ -217,6 +229,7 @@ export const game = {
         sel: null,
         dlg: null,
         narrQueue: [],
+        pendingScene: null,
         over: null,
       }
       emit()
@@ -287,7 +300,7 @@ export const game = {
       if (checkCond(h.gotoCond)) {
         audio.play('door')
         applyEffects(h.effects)
-        goScene(h.goto)
+        requestScene(h.goto)
       } else {
         set({ narrQueue: [...state.narrQueue, h.gotoBlockText ?? 'Non posso andare lì, per ora.'] })
       }
@@ -312,6 +325,7 @@ export const game = {
     q.shift()
     set({ narrQueue: q })
     audio.play('page')
+    flushPending()
   },
 
   // ── dialoghi ──
@@ -328,6 +342,7 @@ export const game = {
     if (node.end || !node.next) {
       set({ dlg: null })
       save()
+      flushPending()
       return
     }
     set({ dlg: { ...state.dlg!, node: node.next } })
@@ -341,6 +356,7 @@ export const game = {
     if (!c.next) {
       set({ dlg: null })
       save()
+      flushPending()
       return
     }
     set({ dlg: { ...state.dlg!, node: c.next } })
@@ -366,7 +382,7 @@ export const game = {
   restoreCheckpoint() {
     const cp = state.checkpoint
     if (cp) {
-      state = { ...state, ...cp, phase: 'play', sel: null, dlg: null, narrQueue: [], over: null }
+      state = { ...state, ...cp, phase: 'play', sel: null, dlg: null, narrQueue: [], pendingScene: null, over: null }
       emit()
       audio.setAmbient(SCENES[state.scene]?.ambient ?? 'none')
     } else {
@@ -378,6 +394,13 @@ export const game = {
   closeActEnd() {
     set({ phase: 'title' })
   },
+}
+
+/** esegue il cambio scena rimandato quando non ci sono più testi aperti */
+function flushPending() {
+  if (state.pendingScene && state.narrQueue.length === 0 && !state.dlg && state.phase === 'play') {
+    goScene(state.pendingScene)
+  }
 }
 
 // ── utilità per la UI ───────────────────────────────────────────────────────
