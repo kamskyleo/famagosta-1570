@@ -1,5 +1,7 @@
 import type { WordDef, MemoryDef, CharacterDef } from '../types'
 
+const img = (p: string) => import.meta.env.BASE_URL + p
+
 // ── Glossario: il veneto del 1570 e il greco di Cipro ───────────────────────
 export const WORDS: WordDef[] = [
   // — veneto —
@@ -80,13 +82,13 @@ export const MEMORIES: MemoryDef[] = [
 ]
 
 export const CHARACTERS: Record<string, CharacterDef> = {
-  guida: { id: 'guida', name: 'Valeria, la guida', portrait: '/portraits/guida.jpg' },
-  zorzi: { id: 'zorzi', name: 'Sier Zorzi, sergente', portrait: '/portraits/zorzi.jpg' },
-  piero: { id: 'piero', name: 'Piero, soldato', portrait: '/portraits/piero.jpg' },
-  querini: { id: 'querini', name: 'Sier Querini, castellano', portrait: '/portraits/querini.jpg' },
-  eleni: { id: 'eleni', name: 'Eleni', portrait: '/portraits/eleni.jpg' },
-  kyriakos: { id: 'kyriakos', name: 'Kyriakos, pescatore', portrait: '/portraits/kyriakos.jpg' },
-  calepio: { id: 'calepio', name: "Fra' Angelo Calepio", portrait: '/portraits/calepio.jpg' },
-  bragadin: { id: 'bragadin', name: 'Marcantonio Bragadin', portrait: '/portraits/bragadin.jpg' },
-  eleni_moderna: { id: 'eleni_moderna', name: 'Eleni', portrait: '/portraits/eleni_moderna.jpg' },
+  guida: { id: 'guida', name: 'Valeria, la guida', portrait: img('portraits/guida.jpg') },
+  zorzi: { id: 'zorzi', name: 'Sier Zorzi, sergente', portrait: img('portraits/zorzi.jpg') },
+  piero: { id: 'piero', name: 'Piero, soldato', portrait: img('portraits/piero.jpg') },
+  querini: { id: 'querini', name: 'Sier Querini, castellano', portrait: img('portraits/querini.jpg') },
+  eleni: { id: 'eleni', name: 'Eleni', portrait: img('portraits/eleni.jpg') },
+  kyriakos: { id: 'kyriakos', name: 'Kyriakos, pescatore', portrait: img('portraits/kyriakos.jpg') },
+  calepio: { id: 'calepio', name: "Fra' Angelo Calepio", portrait: img('portraits/calepio.jpg') },
+  bragadin: { id: 'bragadin', name: 'Marcantonio Bragadin', portrait: img('portraits/bragadin.jpg') },
+  eleni_moderna: { id: 'eleni_moderna', name: 'Eleni', portrait: img('portraits/eleni_moderna.jpg') },
 }

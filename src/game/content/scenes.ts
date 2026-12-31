@@ -1,5 +1,7 @@
 import type { Scene, Effect } from '../types'
 
+const img = (p: string) => import.meta.env.BASE_URL + p
+
 const STREGONERIA: Effect[] = [
   { type: 'sound', id: 'sting' },
   {
@@ -12,7 +14,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ 2026: la piazza davanti alla cittadella ═══
   piazza: {
-    id: 'piazza', title: 'Famagosta, oggi — la cittadella', image: '/scenes/piazza_modern.jpg', ambient: 'sea',
+    id: 'piazza', title: 'Famagosta, oggi — la cittadella', image: img('scenes/piazza_modern.jpg'), ambient: 'sea',
     onEnter: [
       { once: 'intro_piazza', effects: [{ type: 'narration', text: 'Cipro, giugno. L\'ultimo giorno della gita. Il gruppo si ferma davanti alla cittadella di Famagosta e la guida alza il suo ombrellino. Io resto un passo indietro: le mura dorate contro il cielo mi ipnotizzano ogni volta.' }] },
     ],
@@ -50,7 +52,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ 2026: il corridoio e la porta bassa ═══
   corridor: {
-    id: 'corridor', title: 'Famagosta, oggi — le casematte', image: '/scenes/corridor_modern.jpg', ambient: 'room',
+    id: 'corridor', title: 'Famagosta, oggi — le casematte', image: img('scenes/corridor_modern.jpg'), ambient: 'room',
     onEnter: [
       { once: 'intro_corridor', effects: [{ type: 'narration', text: 'Il corridoio è fresco e silenzioso. Della guida, nemmeno l\'eco. Dev\'essere già al cortile... o forse no. L\'unica via avanti è quella porta bassa.' }] },
     ],
@@ -84,7 +86,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ 1570: la sala delle guardie ═══
   guardroom: {
-    id: 'guardroom', title: 'La sala delle guardie', image: '/scenes/guardroom_1570.jpg', ambient: 'room',
+    id: 'guardroom', title: 'La sala delle guardie', image: img('scenes/guardroom_1570.jpg'), ambient: 'room',
     onEnter: [
       {
         once: 'intro_guard', effects: [
@@ -135,7 +137,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ 1570: il magazzino ═══
   storeroom: {
-    id: 'storeroom', title: 'Il magazzino del castello', image: '/scenes/storeroom_1570.jpg', ambient: 'room',
+    id: 'storeroom', title: 'Il magazzino del castello', image: img('scenes/storeroom_1570.jpg'), ambient: 'room',
     onEnter: [
       { once: 'intro_store', effects: [{ type: 'narration', text: 'Il magazzino sa di polvere, olio e grano. Piero mi spinge dentro: "Desso torno." La porta si chiude. La mia roba è qui da qualche parte — e io non vado da nessuna parte senza di essa.' }] },
     ],
@@ -199,7 +201,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ 1570: il cortile ═══
   courtyard: {
-    id: 'courtyard', title: 'Il cortile del castello', image: '/scenes/courtyard_1570.jpg', ambient: 'sea',
+    id: 'courtyard', title: 'Il cortile del castello', image: img('scenes/courtyard_1570.jpg'), ambient: 'sea',
     onEnter: [
       { once: 'intro_court', effects: [{ type: 'narration', text: 'Il sole del pomeriggio mi acceca. Soldati che corrono, botti, un pozzo — e sul pennone, il leone di San Marco che sventola come se niente fosse. Nessuna antenna, nessun filo elettrico. Niente di niente che venga dal mio mondo.' }] },
     ],
@@ -301,7 +303,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ 1570: il camminamento — finale dell'Atto I ═══
   battlements: {
-    id: 'battlements', title: 'Il camminamento, verso il mare', image: '/scenes/battlements_1570.jpg', ambient: 'wind',
+    id: 'battlements', title: 'Il camminamento, verso il mare', image: img('scenes/battlements_1570.jpg'), ambient: 'wind',
     onEnter: [
       {
         once: 'intro_batt', effects: [
@@ -341,7 +343,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ ATTO II — Il mercato ═══
   market: {
-    id: 'market', title: 'Famagosta — il mercato', image: '/scenes/market_1570.jpg', ambient: 'sea',
+    id: 'market', title: 'Famagosta — il mercato', image: img('scenes/market_1570.jpg'), ambient: 'sea',
     onEnter: [
       {
         once: 'intro_market', effects: [
@@ -398,7 +400,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ ATTO II — La cattedrale di San Nicola ═══
   cathedral: {
-    id: 'cathedral', title: 'Piazza San Nicola', image: '/scenes/cathedral_1570.jpg', ambient: 'sea',
+    id: 'cathedral', title: 'Piazza San Nicola', image: img('scenes/cathedral_1570.jpg'), ambient: 'sea',
     onEnter: [
       { once: 'intro_cath', effects: [{ type: 'narration', text: 'La cattedrale di San Nicola: guglie gotiche e un rosone che sembra scolpito nella luce. Nel 2026 l\'ho vista con altri occhi: è la moschea di Lala Mustafa Pascià. Tra un anno, il suo nome cambierà. Per ora è solo... bellissima.' }] },
     ],
@@ -424,7 +426,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ ATTO II — Lo scriptorium di fra' Calepio ═══
   scriptorium: {
-    id: 'scriptorium', title: "Lo studio di fra' Calepio", image: '/scenes/scriptorium_1570.jpg', ambient: 'room',
+    id: 'scriptorium', title: "Lo studio di fra' Calepio", image: img('scenes/scriptorium_1570.jpg'), ambient: 'room',
     onEnter: [
       { once: 'intro_scr', effects: [{ type: 'narration', text: 'Candele, pergamene, odore di cera e inchiostro. Un astrolabio d\'ottone lucica tra i codici. E un frate domenicano che scrive, scrive, scrive — come se il tempo avesse fretta.' }] },
     ],
@@ -455,7 +457,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ ATTO II — Il porto ═══
   port: {
-    id: 'port', title: 'Il porto di Famagosta', image: '/scenes/port_1570.jpg', ambient: 'sea',
+    id: 'port', title: 'Il porto di Famagosta', image: img('scenes/port_1570.jpg'), ambient: 'sea',
     onEnter: [
       { once: 'intro_port', effects: [{ type: 'narration', text: 'Il porto: catrame, sale, reti bagnate. Una galera veneziana dorme all\'ancora come un cane da guardia. E il Barilotto, la taverna del molo, già piena di voci anche se non è ancora sera.' }] },
     ],
@@ -504,7 +506,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ ATTO II — Il quartiere greco ═══
   greek_quarter: {
-    id: 'greek_quarter', title: 'Il quartiere greco', image: '/scenes/greek_quarter_1570.jpg', ambient: 'sea',
+    id: 'greek_quarter', title: 'Il quartiere greco', image: img('scenes/greek_quarter_1570.jpg'), ambient: 'sea',
     onEnter: [
       { once: 'intro_greek', effects: [{ type: 'narration', text: 'Un altro mondo: case bianche e porte blu, panni stesi, icone che vegliamo dagli angoli. Qui il veneto suona stonato e il greco scorre come il vino. La santella della Panagia brilla di un lumino sempre acceso.' }] },
     ],
@@ -535,7 +537,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ ATTO II — Il villaggio presso le Saline ═══
   village: {
-    id: 'village', title: 'Il villaggio presso le Saline', image: '/scenes/village_1570.jpg', ambient: 'sea',
+    id: 'village', title: 'Il villaggio presso le Saline', image: img('scenes/village_1570.jpg'), ambient: 'sea',
     onEnter: [
       { once: 'intro_vill', effects: [{ type: 'narration', text: 'Mezza giornata di mare verso sud: case bianche, barche tirate a secco, il lago salato che luccica rosa dietro gli ulivi. Il villaggio di Eleni. Tranquillo come un disegno — e proprio qui, tra poche settimane, sbarcheranno trecentocinquanta navi.' }] },
     ],
@@ -565,7 +567,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ ATTO II — Le mura, notte del 2 luglio ═══
   walls_night: {
-    id: 'walls_night', title: 'Le mura — notte senza luna', image: '/scenes/walls_night_1570.jpg', ambient: 'wind',
+    id: 'walls_night', title: 'Le mura — notte senza luna', image: img('scenes/walls_night_1570.jpg'), ambient: 'wind',
     onEnter: [
       {
         once: 'intro_night', effects: [
@@ -597,7 +599,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ ATTO III — Il mercato dell'assedio ═══
   market_siege: {
-    id: 'market_siege', title: 'Famagosta — il mercato della fame', image: '/scenes/market_siege.jpg', ambient: 'wind',
+    id: 'market_siege', title: 'Famagosta — il mercato della fame', image: img('scenes/market_siege.jpg'), ambient: 'wind',
     onEnter: [
       { once: 'intro_market3', effects: [{ type: 'narration', text: 'Un anno dopo, lo stesso mercato. I banchi delle spezie sono chiusi, le sete un ricordo: al loro posto, una coda silenziosa per il pane. Ma in mezzo alla coda c\'è Eleni, che distribuisce il suo pesce come se fosse oro. E forse, adesso, lo è.' }] },
     ],
@@ -635,7 +637,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ ATTO III — Il porto delle catene ═══
   port_siege: {
-    id: 'port_siege', title: 'Il porto delle catene', image: '/scenes/port_siege.jpg', ambient: 'sea',
+    id: 'port_siege', title: 'Il porto delle catene', image: img('scenes/port_siege.jpg'), ambient: 'sea',
     onEnter: [
       { once: 'intro_port3', effects: [{ type: 'narration', text: 'Il porto delle catene. A gennaio la speranza è passata di qui: quattro navi di sier Marcantonio Querini, il fratello del castellano, entrate di notte con polvere e grano. È durata un mese. Adesso la darsena è quasi vuota, e i pescatori guardano l\'orizzonte come si guarda una tomba.' }] },
     ],
@@ -662,7 +664,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ ATTO III — Le mura sotto il cannone ═══
   walls_siege: {
-    id: 'walls_siege', title: 'Le mura — agosto 1571', image: '/scenes/walls_siege.jpg', ambient: 'wind',
+    id: 'walls_siege', title: 'Le mura — agosto 1571', image: img('scenes/walls_siege.jpg'), ambient: 'wind',
     onEnter: [
       {
         once: 'intro_walls3', effects: [
@@ -698,7 +700,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ ATTO III — Il campo di Mustafa (finale negativo) ═══
   surrender_camp: {
-    id: 'surrender_camp', title: 'L\'accampamento di Mustafa Pascià', image: '/scenes/surrender_camp.jpg', ambient: 'wind',
+    id: 'surrender_camp', title: 'L\'accampamento di Mustafa Pascià', image: img('scenes/surrender_camp.jpg'), ambient: 'wind',
     onEnter: [
       {
         once: 'intro_camp', effects: [
@@ -725,7 +727,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ ATTO III — Il sacco del quartiere greco ═══
   quarter_fire: {
-    id: 'quarter_fire', title: 'Il quartiere greco — il sacco', image: '/scenes/quarter_fire.jpg', ambient: 'wind',
+    id: 'quarter_fire', title: 'Il quartiere greco — il sacco', image: img('scenes/quarter_fire.jpg'), ambient: 'wind',
     onEnter: [
       {
         once: 'intro_quarter', effects: [
@@ -752,7 +754,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ ATTO III — La porta bassa ═══
   ruins_door: {
-    id: 'ruins_door', title: 'Il corridoio — la porta bassa', image: '/scenes/ruins_door.jpg', ambient: 'room',
+    id: 'ruins_door', title: 'Il corridoio — la porta bassa', image: img('scenes/ruins_door.jpg'), ambient: 'room',
     onEnter: [
       { once: 'intro_ruins', effects: [{ type: 'narration', text: 'Il corridoio del castello: lo riconoscerei tra mille. La stessa pietra, lo stesso odore di calce e fumo. E in fondo, lei: la porta bassa. Troppo bassa. Ci sono passato quattrocentocinquantasei anni fa — o domani mattina, dipende dai punti di vista. Dietro di me, voci turche e passi che corrono.' }] },
     ],
@@ -778,7 +780,7 @@ export const SCENES: Record<string, Scene> = {
 
   // ═══ ATTO III — Epilogo: Famagosta 2026 ═══
   modern_2026: {
-    id: 'modern_2026', title: 'Famagosta — 2026', image: '/scenes/modern_2026.jpg', ambient: 'sea',
+    id: 'modern_2026', title: 'Famagosta — 2026', image: img('scenes/modern_2026.jpg'), ambient: 'sea',
     onEnter: [
       {
         once: 'intro_modern', effects: [
