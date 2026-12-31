@@ -2,6 +2,8 @@ import type { Scene, Effect } from '../types'
 
 const img = (p: string) => import.meta.env.BASE_URL + p
 
+const img = (p: string) => import.meta.env.BASE_URL + p
+
 const STREGONERIA: Effect[] = [
   { type: 'sound', id: 'sting' },
   {

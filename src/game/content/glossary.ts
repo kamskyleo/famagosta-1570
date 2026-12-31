@@ -2,6 +2,8 @@ import type { WordDef, MemoryDef, CharacterDef } from '../types'
 
 const img = (p: string) => import.meta.env.BASE_URL + p
 
+const img = (p: string) => import.meta.env.BASE_URL + p
+
 // ── Glossario: il veneto del 1570 e il greco di Cipro ───────────────────────
 export const WORDS: WordDef[] = [
   // — veneto —
